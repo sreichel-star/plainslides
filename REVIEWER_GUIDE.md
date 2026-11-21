@@ -63,7 +63,7 @@ Cut it to 4 slides and make the second slide a chart
 
 ## Try 5: Break it (as long as you like)
 
-Things we expect to go wrong (see Known weaknesses in the status doc):
+Things we expect to go wrong:
 - Invented claims written as words, not numbers
 - Correct arithmetic (like $84k + $9k = $93k) flagged as "unsourced"
 - Numbers written as words in your evidence ("forty percent")
@@ -72,4 +72,4 @@ Things we expect to go wrong (see Known weaknesses in the status doc):
 
 ## Where to send findings
 
-Comment on the status doc (https://claude.ai/artifact/2zuPqgbvze9KmhkDWHPrsS) or open an issue on this repository.
+Open an issue on this repository: https://github.com/sreichel-star/plainslides/issues

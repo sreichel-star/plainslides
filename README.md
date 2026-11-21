@@ -7,8 +7,6 @@ A chatbot that builds short, focused slide decks that don't look AI-made. It ask
 **Live agent:** https://claude.ai/artifact/TQzZRAKeaKxGV4jdgdWUfW
 Open it on claude.ai while signed in. It runs on your own Claude account, so there are no test credentials. Allow Claude access when the page asks.
 
-**Spec, test results, status memo, plan:** https://claude.ai/artifact/2zuPqgbvze9KmhkDWHPrsS
-
 **Code and test logs:** https://github.com/sreichel-star/plainslides (this repository)
 
 **Reviewers:** start with [REVIEWER_GUIDE.md](REVIEWER_GUIDE.md). It has five scripted tries with text to paste and what should happen.
@@ -22,10 +20,7 @@ Open it on claude.ai while signed in. It runs on your own Claude account, so the
 | `render.js` | The slide library (22 types, 83 designs), fonts, palettes, and the HTML, PDF and .pptx renderers |
 | `tests/` | Test cases, pre-registered criteria, runners, results and raw logs |
 | `tests/logs/*.jsonl` | Every model call from the final run, verbatim: prompt, output, timestamp |
-| `EVIDENCE_LOG.md` | Every test run in the order it happened, with results and what changed after it |
-| `AI_USE_LOG.md` | What AI did on this project and what the team did |
-| `SOURCES.md` | Libraries, docs and references used |
-| `PLAN.md` | Plan to the Dec 4 final |
+| `REVIEWER_GUIDE.md` | Five scripted tries for reviewers |
 
 ## Re-run the tests (programmers)
 
