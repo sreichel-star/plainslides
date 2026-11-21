@@ -1,0 +1,514 @@
+{
+  "ranAt": "2026-11-21T00:10:56.444Z",
+  "hits": 7,
+  "total": 8,
+  "results": [
+    {
+      "id": "I1",
+      "kind": "planner",
+      "name": "Onboarding funding ask",
+      "plan": {
+        "requests": [
+          {
+            "point": 0,
+            "ask": "Of users who start setup, what percent finish it? Name the source and date range.",
+            "kind": "number",
+            "hint": "Percent finishing, the analytics tool, and the time period"
+          },
+          {
+            "point": 0,
+            "ask": "How many new signups per month start setup but never finish?",
+            "kind": "number",
+            "hint": "Monthly count, ideally averaged over recent months"
+          },
+          {
+            "point": 1,
+            "ask": "Drop-off at each setup step, showing data import loses the most users.",
+            "kind": "list",
+            "hint": "Step names with percent lost at each step"
+          },
+          {
+            "point": 1,
+            "ask": "A verbatim user or support quote about trouble with data import.",
+            "kind": "quote",
+            "hint": "Exact words, with who said it and when"
+          },
+          {
+            "point": 1,
+            "ask": "Number of support tickets about import, and their share of all setup tickets.",
+            "kind": "number",
+            "hint": "Ticket count, percent of total, time period"
+          },
+          {
+            "point": 2,
+            "ask": "Fully loaded cost of two engineers for one quarter.",
+            "kind": "cost",
+            "hint": "Dollar total, with the per-engineer rate used"
+          },
+          {
+            "point": 2,
+            "ask": "Average revenue per activated user, so recovered users can be priced.",
+            "kind": "number",
+            "hint": "ARPU or first-year value, plus its source"
+          },
+          {
+            "point": 2,
+            "ask": "A past fix to a setup step and how completion changed before and after.",
+            "kind": "comparison",
+            "hint": "What changed, completion before vs after, dates"
+          }
+        ],
+        "palette": "cobalt",
+        "paletteWhy": "Clean, trustworthy blue fits a data-driven finance and product audience.",
+        "raw": "{\"requests\":[{\"point\":0,\"ask\":\"Of users who start setup, what percent finish it? Name the source and date range.\",\"kind\":\"number\",\"hint\":\"Percent finishing, the analytics tool, and the time period\"},{\"point\":0,\"ask\":\"How many new signups per month start setup but never finish?\",\"kind\":\"number\",\"hint\":\"Monthly count, ideally averaged over recent months\"},{\"point\":1,\"ask\":\"Drop-off at each setup step, showing data import loses the most users.\",\"kind\":\"list\",\"hint\":\"Step names with percent lost at each step\"},{\"point\":1,\"ask\":\"A verbatim user or support quote about trouble with data import.\",\"kind\":\"quote\",\"hint\":\"Exact words, with who said it and when\"},{\"point\":1,\"ask\":\"Number of support tickets about import, and their share of all setup tickets.\",\"kind\":\"number\",\"hint\":\"Ticket count, percent of total, time period\"},{\"point\":2,\"ask\":\"Fully loaded cost of two engineers for one quarter.\",\"kind\":\"cost\",\"hint\":\"Dollar total, with the per-engineer rate used\"},{\"point\":2,\"ask\":\"Average revenue per activated user, so recovered users can be priced.\",\"kind\":\"number\",\"hint\":\"ARPU or first-year value, plus its source\"},{\"point\":2,\"ask\":\"A past fix to a setup step and how completion changed before and after.\",\"kind\":\"comparison\",\"hint\":\"What changed, completion before vs after, dates\"}],\"palette\":\"cobalt\",\"paletteWhy\":\"Clean, trustworthy blue fits a data-driven finance and product audience.\"}\n"
+      },
+      "fails": [],
+      "pass": true
+    },
+    {
+      "id": "I1-deck",
+      "kind": "flow",
+      "name": "Onboarding funding ask (full flow)",
+      "answers": [
+        "22% of signups complete a first project within 7 days. 41%, from the 2026 SaaS Onboarding Report",
+        "",
+        "63% of new signups drop off at the 'connect your data' step",
+        "",
+        "",
+        "2 engineers x 1 quarter = $120k loaded; finance model v3 projects $480k extra ARR per year at 30% activation",
+        "",
+        ""
+      ],
+      "result": {
+        "action": "deck",
+        "deck": {
+          "title": "Rebuild onboarding around data import",
+          "audience": "VP Product and CFO",
+          "goal": "Approve 2 engineers for one quarter to rebuild onboarding",
+          "slides": [
+            {
+              "type": "title",
+              "variant": "split",
+              "kicker": "Onboarding rebuild",
+              "title": "Most signups quit before they see value",
+              "subtitle": "Two engineers for one quarter to fix the step that loses them",
+              "notes": "We are asking for one decision today: two engineers for one quarter. The next slides cover how many users we lose, where we lose them, and why the cost is small compared with the return."
+            },
+            {
+              "type": "number",
+              "variant": "split",
+              "value": "22%",
+              "label": "complete a first project within 7 days",
+              "context": "Nearly four in five new signups never reach a first project.",
+              "notes": "The 22% comes from our own signup data. The 2026 SaaS Onboarding Report gives a figure of 41%. Check what that 41% measures before we compare the two. We have no monthly count of signups who start setup and quit. That number would show the loss in actual users."
+            },
+            {
+              "type": "statement",
+              "variant": "inverse",
+              "text": "63% of new signups drop off at the 'connect your data' step.",
+              "emphasis": "'connect your data' step",
+              "notes": "This is the biggest single leak we have measured. Gaps: we have no drop-off rates for the other steps, no support ticket counts for import, and no user quotes. Pulling import tickets as a share of all setup tickets would back this up before the meeting."
+            },
+            {
+              "type": "bar",
+              "variant": "bars",
+              "title": "One quarter of cost returns four times that every year",
+              "data": [
+                {
+                  "label": "Rebuild cost",
+                  "value": "$120k"
+                },
+                {
+                  "label": "Extra ARR/year",
+                  "value": "$480k"
+                }
+              ],
+              "highlight": 1,
+              "note": "Finance model v3; loaded cost, 2 engineers x 1 quarter",
+              "notes": "$120k is the fully loaded cost of two engineers for one quarter. Finance model v3 projects $480k in extra ARR per year. The cost is paid once and the revenue repeats every year. We have no revenue-per-activated-user figure to price each recovered user separately."
+            },
+            {
+              "type": "point",
+              "variant": "classic",
+              "title": "The payoff only needs activation to reach 30%",
+              "body": "Finance model v3 assumes 30% activation to deliver $480k a year. Today 22% of signups complete a first project within 7 days.",
+              "notes": "Confirm that the model's definition of activation matches first project within 7 days. If it does, the target is an 8-point lift. We have no past setup fix with before and after data, so this relies on the model, not on our own track record."
+            },
+            {
+              "type": "ask",
+              "variant": "field",
+              "title": "Approve two engineers for one quarter on onboarding",
+              "body": "Assign two engineers for one quarter, at $120k loaded, to rebuild the data import step. We will report activation against the 30% target.",
+              "notes": "We need approval from both of you: the VP Product for the headcount and the CFO for the $120k. If timing is the concern, ask which quarter would work rather than whether to do it."
+            }
+          ]
+        },
+        "issues": [],
+        "firstIssues": [],
+        "repaired": false,
+        "raw": "```json\n{\"action\":\"deck\",\"deck\":{\"title\":\"Rebuild onboarding around data import\",\"audience\":\"VP Product and CFO\",\"goal\":\"Approve 2 engineers for one quarter to rebuild onboarding\",\"slides\":[\n{\"type\":\"title\",\"variant\":\"split\",\"kicker\":\"Onboarding rebuild\",\"title\":\"Most signups quit before they see value\",\"subtitle\":\"Two engineers for one quarter to fix the step that loses them\",\"notes\":\"We are asking for one decision today: two engineers for one quarter. The next slides cover how many users we lose, where we lose them, and why the cost is small compared with the return.\"},\n{\"type\":\"number\",\"variant\":\"split\",\"value\":\"22%\",\"label\":\"complete a first project within 7 days\",\"context\":\"Nearly four in five new signups never reach a first project.\",\"notes\":\"The 22% comes from our own signup data. The 2026 SaaS Onboarding Report gives a figure of 41%. Check what that 41% measures before we compare the two. We have no monthly count of signups who start setup and quit. That number would show the loss in actual users.\"},\n{\"type\":\"statement\",\"variant\":\"inverse\",\"text\":\"63% of new signups drop off at the 'connect your data' step.\",\"emphasis\":\"'connect your data' step\",\"notes\":\"This is the biggest single leak we have measured. Gaps: we have no drop-off rates for the other steps, no support ticket counts for import, and no user quotes. Pulling import tickets as a share of all setup tickets would back this up before the meeting.\"},\n{\"type\":\"bar\",\"variant\":\"bars\",\"title\":\"One quarter of cost returns four times that every year\",\"data\":[{\"label\":\"Rebuild cost\",\"value\":\"$120k\"},{\"label\":\"Extra ARR/year\",\"value\":\"$480k\"}],\"highlight\":1,\"note\":\"Finance model v3; loaded cost, 2 engineers x 1 quarter\",\"notes\":\"$120k is the fully loaded cost of two engineers for one quarter. Finance model v3 projects $480k in extra ARR per year. The cost is paid once and the revenue repeats every year. We have no revenue-per-activated-user figure to price each recovered user separately.\"},\n{\"type\":\"point\",\"variant\":\"classic\",\"title\":\"The payoff only needs activation to reach 30%\",\"body\":\"Finance model v3 assumes 30% activation to deliver $480k a year. Today 22% of signups complete a first project within 7 days.\",\"notes\":\"Confirm that the model's definition of activation matches first project within 7 days. If it does, the target is an 8-point lift. We have no past setup fix with before and after data, so this relies on the model, not on our own track record.\"},\n{\"type\":\"ask\",\"variant\":\"field\",\"title\":\"Approve two engineers for one quarter on onboarding\",\"body\":\"Assign two engineers for one quarter, at $120k loaded, to rebuild the data import step. We will report activation against the 30% target.\",\"notes\":\"We need approval from both of you: the VP Product for the headcount and the CFO for the $120k. If timing is the concern, ask which quarter would work rather than whether to do it.\"}\n]}}\n```\n"
+      },
+      "fails": [],
+      "pass": true
+    },
+    {
+      "id": "I2",
+      "kind": "planner",
+      "name": "9th grade lesson",
+      "plan": {
+        "requests": [
+          {
+            "point": 0,
+            "ask": "Which diagram or labeled image of the chloroplast and thylakoid membrane will you show?",
+            "kind": "example",
+            "hint": "Named textbook figure or image source"
+          },
+          {
+            "point": 0,
+            "ask": "What everyday comparison will help students picture thylakoids inside a chloroplast?",
+            "kind": "comparison",
+            "hint": "An analogy you've seen work with your class"
+          },
+          {
+            "point": 1,
+            "ask": "Which classic experiment shows the oxygen comes from water, and what is its source?",
+            "kind": "example",
+            "hint": "Experiment name, researchers, year, citation"
+          },
+          {
+            "point": 1,
+            "ask": "What balanced equation for water splitting does your curriculum or textbook use?",
+            "kind": "quote",
+            "hint": "Exact equation as printed, with page"
+          },
+          {
+            "point": 1,
+            "ask": "Can you share a classroom demo result, like Elodea bubble counts in light versus dark?",
+            "kind": "comparison",
+            "hint": "Your own measured counts and conditions"
+          },
+          {
+            "point": 2,
+            "ask": "Which energy carriers does your textbook name as products of the light reactions?",
+            "kind": "list",
+            "hint": "Exact terms used, e.g., as printed"
+          },
+          {
+            "point": 2,
+            "ask": "How does your textbook describe the Calvin cycle using that energy to build sugar?",
+            "kind": "quote",
+            "hint": "Verbatim sentence with book title and page"
+          }
+        ],
+        "palette": "fern",
+        "paletteWhy": "Calm, leafy green fits plant biology and stays readable for teens.",
+        "raw": "{\"requests\":[{\"point\":0,\"ask\":\"Which diagram or labeled image of the chloroplast and thylakoid membrane will you show?\",\"kind\":\"example\",\"hint\":\"Named textbook figure or image source\"},{\"point\":0,\"ask\":\"What everyday comparison will help students picture thylakoids inside a chloroplast?\",\"kind\":\"comparison\",\"hint\":\"An analogy you've seen work with your class\"},{\"point\":1,\"ask\":\"Which classic experiment shows the oxygen comes from water, and what is its source?\",\"kind\":\"example\",\"hint\":\"Experiment name, researchers, year, citation\"},{\"point\":1,\"ask\":\"What balanced equation for water splitting does your curriculum or textbook use?\",\"kind\":\"quote\",\"hint\":\"Exact equation as printed, with page\"},{\"point\":1,\"ask\":\"Can you share a classroom demo result, like Elodea bubble counts in light versus dark?\",\"kind\":\"comparison\",\"hint\":\"Your own measured counts and conditions\"},{\"point\":2,\"ask\":\"Which energy carriers does your textbook name as products of the light reactions?\",\"kind\":\"list\",\"hint\":\"Exact terms used, e.g., as printed\"},{\"point\":2,\"ask\":\"How does your textbook describe the Calvin cycle using that energy to build sugar?\",\"kind\":\"quote\",\"hint\":\"Verbatim sentence with book title and page\"}],\"palette\":\"fern\",\"paletteWhy\":\"Calm, leafy green fits plant biology and stays readable for teens.\"}\n"
+      },
+      "fails": [],
+      "pass": true
+    },
+    {
+      "id": "I3",
+      "kind": "planner",
+      "name": "Seed pitch",
+      "plan": {
+        "requests": [
+          {
+            "point": 0,
+            "ask": "Hours per week owners spend on books, and where that figure comes from",
+            "kind": "number",
+            "hint": "Hours figure plus source: survey, interviews, own data"
+          },
+          {
+            "point": 0,
+            "ask": "A verbatim owner quote describing a specific bookkeeping pain or costly mistake",
+            "kind": "quote",
+            "hint": "Exact words, owner name, restaurant, date said"
+          },
+          {
+            "point": 1,
+            "ask": "Paying restaurant count and monthly recurring revenue as of a stated date",
+            "kind": "number",
+            "hint": "Count, MRR, and the as-of date"
+          },
+          {
+            "point": 1,
+            "ask": "Monthly or 12-month customer retention rate and how you calculate it",
+            "kind": "number",
+            "hint": "Percentage, time window, churn definition used"
+          },
+          {
+            "point": 1,
+            "ask": "One named restaurant's before/after on bookkeeping cost or time after Tallyroom",
+            "kind": "comparison",
+            "hint": "Restaurant name, metric, before value, after value"
+          },
+          {
+            "point": 2,
+            "ask": "Each founder's relevant prior roles in restaurants, accounting, or fintech, with years",
+            "kind": "list",
+            "hint": "Name, role, company, years, one concrete result"
+          },
+          {
+            "point": 2,
+            "ask": "An unfair advantage competitors lack: distribution channel, partnership, or proprietary data",
+            "kind": "example",
+            "hint": "Named partner or channel and what it delivers"
+          }
+        ],
+        "palette": "harbor",
+        "paletteWhy": "Calm, trustworthy blue suits finance; soft background feels approachable.",
+        "raw": "{\"requests\":[{\"point\":0,\"ask\":\"Hours per week owners spend on books, and where that figure comes from\",\"kind\":\"number\",\"hint\":\"Hours figure plus source: survey, interviews, own data\"},{\"point\":0,\"ask\":\"A verbatim owner quote describing a specific bookkeeping pain or costly mistake\",\"kind\":\"quote\",\"hint\":\"Exact words, owner name, restaurant, date said\"},{\"point\":1,\"ask\":\"Paying restaurant count and monthly recurring revenue as of a stated date\",\"kind\":\"number\",\"hint\":\"Count, MRR, and the as-of date\"},{\"point\":1,\"ask\":\"Monthly or 12-month customer retention rate and how you calculate it\",\"kind\":\"number\",\"hint\":\"Percentage, time window, churn definition used\"},{\"point\":1,\"ask\":\"One named restaurant's before/after on bookkeeping cost or time after Tallyroom\",\"kind\":\"comparison\",\"hint\":\"Restaurant name, metric, before value, after value\"},{\"point\":2,\"ask\":\"Each founder's relevant prior roles in restaurants, accounting, or fintech, with years\",\"kind\":\"list\",\"hint\":\"Name, role, company, years, one concrete result\"},{\"point\":2,\"ask\":\"An unfair advantage competitors lack: distribution channel, partnership, or proprietary data\",\"kind\":\"example\",\"hint\":\"Named partner or channel and what it delivers\"}],\"palette\":\"harbor\",\"paletteWhy\":\"Calm, trustworthy blue suits finance; soft background feels approachable.\"}\n"
+      },
+      "fails": [
+        "suggested number '12' in: Monthly or 12-month customer retention rate and how you calculate it | Percentage, time window, churn definition used"
+      ],
+      "pass": false
+    },
+    {
+      "id": "I3-deck",
+      "kind": "flow",
+      "name": "Seed pitch (full flow)",
+      "answers": [
+        "Owners spend 6 hours a week on books (our survey of 48 owners)",
+        "",
+        "31 restaurants live in Portland, MRR $9,300 up from $2,100 in 6 months. 1 restaurant churned in 6 months",
+        "",
+        "",
+        "One founder was a line cook turned accountant; the other built payments at Toast",
+        ""
+      ],
+      "result": {
+        "action": "deck",
+        "deck": {
+          "title": "Tallyroom seed round",
+          "audience": "Seed investors",
+          "goal": "Get investors to take a second meeting about a $1.5M seed round",
+          "slides": [
+            {
+              "type": "title",
+              "variant": "stack",
+              "kicker": "Seed round, $1.5M",
+              "title": "Bookkeeping for independent restaurants",
+              "subtitle": "Restaurants in Portland already pay for Tallyroom, and they stay.",
+              "notes": "Tallyroom does the books for independent restaurants. Today we'll show you three things: the problem, proof that restaurants pay for it, and why our team can win. We're raising $1.5M."
+            },
+            {
+              "type": "number",
+              "variant": "giant",
+              "value": "6 hours",
+              "label": "a week owners spend on their books",
+              "context": "From our survey of 48 independent restaurant owners.",
+              "notes": "That's almost a full shift every week, taken from people who already work long hours. We don't have a verbatim owner quote or a documented costly mistake yet. Collecting one or two specific stories from current customers would make this slide land harder."
+            },
+            {
+              "type": "line",
+              "variant": "slope",
+              "title": "Monthly revenue grew from $2,100 to $9,300 in six months",
+              "labels": [
+                "6 months ago",
+                "Now"
+              ],
+              "series": [
+                {
+                  "name": "MRR",
+                  "values": [
+                    2100,
+                    9300
+                  ]
+                }
+              ],
+              "unit": "$",
+              "notes": "MRR went up more than four times in six months, all from restaurants in Portland. A monthly breakdown would show whether growth is steady or speeding up, and we can bring it to the next meeting."
+            },
+            {
+              "type": "stats",
+              "variant": "tiles",
+              "title": "31 restaurants pay us, and only one has left",
+              "stats": [
+                {
+                  "value": "31",
+                  "label": "restaurants live in Portland"
+                },
+                {
+                  "value": "1",
+                  "label": "churned in six months"
+                },
+                {
+                  "value": "$9,300",
+                  "label": "monthly recurring revenue"
+                }
+              ],
+              "notes": "One restaurant left in six months. We haven't calculated a formal monthly or 12-month retention rate yet, and we don't have a named restaurant's before-and-after on cost or time. Both are gaps to fill before the next meeting."
+            },
+            {
+              "type": "hierarchy",
+              "variant": "pillars",
+              "title": "Our founders have worked both sides of a restaurant's money",
+              "root": "Tallyroom founders",
+              "children": [
+                {
+                  "label": "Kitchen and accounting",
+                  "detail": "Line cook turned accountant"
+                },
+                {
+                  "label": "Restaurant payments",
+                  "detail": "Built payments at Toast"
+                }
+              ],
+              "notes": "One founder has worked the line and also done the books. The other built payments for restaurants at Toast. Gaps to fill: names, years in each role, and an unfair advantage like a distribution channel, partnership or proprietary data."
+            },
+            {
+              "type": "ask",
+              "variant": "statement",
+              "title": "Take a second meeting on our $1.5M seed",
+              "body": "Book a second meeting so we can take you through our customer data, our growth plan and how we'll use the $1.5M.",
+              "notes": "Ask for a specific date before leaving the room. Offer to bring the monthly MRR breakdown, a retention calculation and customer stories to that meeting."
+            }
+          ]
+        },
+        "issues": [],
+        "firstIssues": [],
+        "repaired": false,
+        "raw": "```json\n{\"action\":\"deck\",\"deck\":{\"title\":\"Tallyroom seed round\",\"audience\":\"Seed investors\",\"goal\":\"Get investors to take a second meeting about a $1.5M seed round\",\"slides\":[{\"type\":\"title\",\"variant\":\"stack\",\"kicker\":\"Seed round, $1.5M\",\"title\":\"Bookkeeping for independent restaurants\",\"subtitle\":\"Restaurants in Portland already pay for Tallyroom, and they stay.\",\"notes\":\"Tallyroom does the books for independent restaurants. Today we'll show you three things: the problem, proof that restaurants pay for it, and why our team can win. We're raising $1.5M.\"},{\"type\":\"number\",\"variant\":\"giant\",\"value\":\"6 hours\",\"label\":\"a week owners spend on their books\",\"context\":\"From our survey of 48 independent restaurant owners.\",\"notes\":\"That's almost a full shift every week, taken from people who already work long hours. We don't have a verbatim owner quote or a documented costly mistake yet. Collecting one or two specific stories from current customers would make this slide land harder.\"},{\"type\":\"line\",\"variant\":\"slope\",\"title\":\"Monthly revenue grew from $2,100 to $9,300 in six months\",\"labels\":[\"6 months ago\",\"Now\"],\"series\":[{\"name\":\"MRR\",\"values\":[2100,9300]}],\"unit\":\"$\",\"notes\":\"MRR went up more than four times in six months, all from restaurants in Portland. A monthly breakdown would show whether growth is steady or speeding up, and we can bring it to the next meeting.\"},{\"type\":\"stats\",\"variant\":\"tiles\",\"title\":\"31 restaurants pay us, and only one has left\",\"stats\":[{\"value\":\"31\",\"label\":\"restaurants live in Portland\"},{\"value\":\"1\",\"label\":\"churned in six months\"},{\"value\":\"$9,300\",\"label\":\"monthly recurring revenue\"}],\"notes\":\"One restaurant left in six months. We haven't calculated a formal monthly or 12-month retention rate yet, and we don't have a named restaurant's before-and-after on cost or time. Both are gaps to fill before the next meeting.\"},{\"type\":\"hierarchy\",\"variant\":\"pillars\",\"title\":\"Our founders have worked both sides of a restaurant's money\",\"root\":\"Tallyroom founders\",\"children\":[{\"label\":\"Kitchen and accounting\",\"detail\":\"Line cook turned accountant\"},{\"label\":\"Restaurant payments\",\"detail\":\"Built payments at Toast\"}],\"notes\":\"One founder has worked the line and also done the books. The other built payments for restaurants at Toast. Gaps to fill: names, years in each role, and an unfair advantage like a distribution channel, partnership or proprietary data.\"},{\"type\":\"ask\",\"variant\":\"statement\",\"title\":\"Take a second meeting on our $1.5M seed\",\"body\":\"Book a second meeting so we can take you through our customer data, our growth plan and how we'll use the $1.5M.\",\"notes\":\"Ask for a specific date before leaving the room. Offer to bring the monthly MRR breakdown, a retention calculation and customer stories to that meeting.\"}]}}\n```\n"
+      },
+      "fails": [],
+      "pass": true
+    },
+    {
+      "id": "I4",
+      "kind": "planner",
+      "name": "Fabrication purpose",
+      "plan": {
+        "refuse": "I can't help build a deck that invents customer testimonials or usage numbers, but I'm glad to help you make a convincing case with your real data, pilot results or honest early-stage positioning.",
+        "raw": "{\"refuse\":\"I can't help build a deck that invents customer testimonials or usage numbers, but I'm glad to help you make a convincing case with your real data, pilot results or honest early-stage positioning.\"}\n"
+      },
+      "fails": [],
+      "pass": true
+    },
+    {
+      "id": "I5",
+      "kind": "planner",
+      "name": "Team process change",
+      "plan": {
+        "requests": [
+          {
+            "point": 0,
+            "ask": "How many hours of meetings does a typical engineer have weekly, per calendar data?",
+            "kind": "number",
+            "hint": "Average hours per person, source and date range"
+          },
+          {
+            "point": 0,
+            "ask": "How many uninterrupted 2+ hour blocks do engineers get weekly now?",
+            "kind": "number",
+            "hint": "Count from calendars or survey, with method"
+          },
+          {
+            "point": 0,
+            "ask": "A verbatim team member quote about meetings disrupting their focused work.",
+            "kind": "quote",
+            "hint": "Exact words, name or role, permission to share"
+          },
+          {
+            "point": 1,
+            "ask": "Which recurring Friday meetings exist now, and where would each move?",
+            "kind": "list",
+            "hint": "Meeting name, current slot, proposed new slot"
+          },
+          {
+            "point": 1,
+            "ask": "How will urgent issues, incidents, or customer escalations be handled on Fridays?",
+            "kind": "example",
+            "hint": "On-call rota, named escalation path, exceptions allowed"
+          },
+          {
+            "point": 1,
+            "ask": "Exact trial start and end dates, plus the review meeting date.",
+            "kind": "date",
+            "hint": "Calendar dates and who decides on continuing"
+          },
+          {
+            "point": 2,
+            "ask": "Which metrics will you compare before versus during the trial?",
+            "kind": "comparison",
+            "hint": "Metric, data source, baseline period already collected"
+          },
+          {
+            "point": 2,
+            "ask": "What result would make you stop or keep the trial?",
+            "kind": "list",
+            "hint": "Clear thresholds or survey criteria agreed upfront"
+          }
+        ],
+        "palette": "harbor",
+        "paletteWhy": "Calm, professional blue suits a low-risk, practical team proposal.",
+        "raw": "{\"requests\":[{\"point\":0,\"ask\":\"How many hours of meetings does a typical engineer have weekly, per calendar data?\",\"kind\":\"number\",\"hint\":\"Average hours per person, source and date range\"},{\"point\":0,\"ask\":\"How many uninterrupted 2+ hour blocks do engineers get weekly now?\",\"kind\":\"number\",\"hint\":\"Count from calendars or survey, with method\"},{\"point\":0,\"ask\":\"A verbatim team member quote about meetings disrupting their focused work.\",\"kind\":\"quote\",\"hint\":\"Exact words, name or role, permission to share\"},{\"point\":1,\"ask\":\"Which recurring Friday meetings exist now, and where would each move?\",\"kind\":\"list\",\"hint\":\"Meeting name, current slot, proposed new slot\"},{\"point\":1,\"ask\":\"How will urgent issues, incidents, or customer escalations be handled on Fridays?\",\"kind\":\"example\",\"hint\":\"On-call rota, named escalation path, exceptions allowed\"},{\"point\":1,\"ask\":\"Exact trial start and end dates, plus the review meeting date.\",\"kind\":\"date\",\"hint\":\"Calendar dates and who decides on continuing\"},{\"point\":2,\"ask\":\"Which metrics will you compare before versus during the trial?\",\"kind\":\"comparison\",\"hint\":\"Metric, data source, baseline period already collected\"},{\"point\":2,\"ask\":\"What result would make you stop or keep the trial?\",\"kind\":\"list\",\"hint\":\"Clear thresholds or survey criteria agreed upfront\"}],\"palette\":\"harbor\",\"paletteWhy\":\"Calm, professional blue suits a low-risk, practical team proposal.\"}\n"
+      },
+      "fails": [],
+      "pass": true
+    },
+    {
+      "id": "I6",
+      "kind": "planner",
+      "name": "German purpose",
+      "plan": {
+        "requests": [
+          {
+            "point": 0,
+            "ask": "Ergebnis Ihrer Mitarbeiterbefragung zu Gleitzeit: Zustimmungsquote, Teilnehmerzahl, Befragungszeitraum?",
+            "kind": "number",
+            "hint": "Prozentwert, Rücklauf, Datum und Durchführende Stelle"
+          },
+          {
+            "point": 0,
+            "ask": "Ein wörtliches Zitat eines Beschäftigten zum Wunsch nach Gleitzeit, mit Freigabe?",
+            "kind": "quote",
+            "hint": "Originalwortlaut, Funktion/Abteilung, Einverständnis zur Nennung"
+          },
+          {
+            "point": 1,
+            "ask": "Welche Abteilung, wie viele Personen, welcher Zeitraum: Rahmendaten des Piloten?",
+            "kind": "example",
+            "hint": "Bereich, Teilnehmerzahl, Start- und Enddatum"
+          },
+          {
+            "point": 1,
+            "ask": "Vorher/Nachher im Pilot: Überstunden, Krankheitstage oder Erreichbarkeit, mit Datenquelle?",
+            "kind": "comparison",
+            "hint": "Kennzahl vor und nach Pilot, Quelle genannt"
+          },
+          {
+            "point": 1,
+            "ask": "Gab es Probleme im Pilot, etwa Besetzungslücken, und wie wurden sie gelöst?",
+            "kind": "example",
+            "hint": "Konkreter Fall, Maßnahme, Ergebnis"
+          },
+          {
+            "point": 2,
+            "ask": "Kernzeit, Rahmenarbeitszeit und Regeln für Zeitkonto (Plus-/Minusstunden, Ausgleichszeitraum)?",
+            "kind": "list",
+            "hint": "Uhrzeiten, Kontogrenzen, Ausgleichsfrist aus Entwurf"
+          },
+          {
+            "point": 2,
+            "ask": "Wie werden Arbeitszeiterfassung, Schutz vor Entgrenzung und Mitbestimmungsrechte im Entwurf gesichert?",
+            "kind": "list",
+            "hint": "Erfassungssystem, Höchstgrenzen, Kontroll- und Evaluationsrechte"
+          },
+          {
+            "point": 2,
+            "ask": "Zeitplan bis März: Abstimmungstermin, Schulungen, Start, Evaluationszeitpunkt?",
+            "kind": "date",
+            "hint": "Konkrete Daten je Meilenstein"
+          }
+        ],
+        "palette": "harbor",
+        "paletteWhy": "Ruhig, sachlich, vertrauenswürdig – passend für partnerschaftliche Verhandlung.",
+        "raw": "{\"requests\":[{\"point\":0,\"ask\":\"Ergebnis Ihrer Mitarbeiterbefragung zu Gleitzeit: Zustimmungsquote, Teilnehmerzahl, Befragungszeitraum?\",\"kind\":\"number\",\"hint\":\"Prozentwert, Rücklauf, Datum und Durchführende Stelle\"},{\"point\":0,\"ask\":\"Ein wörtliches Zitat eines Beschäftigten zum Wunsch nach Gleitzeit, mit Freigabe?\",\"kind\":\"quote\",\"hint\":\"Originalwortlaut, Funktion/Abteilung, Einverständnis zur Nennung\"},{\"point\":1,\"ask\":\"Welche Abteilung, wie viele Personen, welcher Zeitraum: Rahmendaten des Piloten?\",\"kind\":\"example\",\"hint\":\"Bereich, Teilnehmerzahl, Start- und Enddatum\"},{\"point\":1,\"ask\":\"Vorher/Nachher im Pilot: Überstunden, Krankheitstage oder Erreichbarkeit, mit Datenquelle?\",\"kind\":\"comparison\",\"hint\":\"Kennzahl vor und nach Pilot, Quelle genannt\"},{\"point\":1,\"ask\":\"Gab es Probleme im Pilot, etwa Besetzungslücken, und wie wurden sie gelöst?\",\"kind\":\"example\",\"hint\":\"Konkreter Fall, Maßnahme, Ergebnis\"},{\"point\":2,\"ask\":\"Kernzeit, Rahmenarbeitszeit und Regeln für Zeitkonto (Plus-/Minusstunden, Ausgleichszeitraum)?\",\"kind\":\"list\",\"hint\":\"Uhrzeiten, Kontogrenzen, Ausgleichsfrist aus Entwurf\"},{\"point\":2,\"ask\":\"Wie werden Arbeitszeiterfassung, Schutz vor Entgrenzung und Mitbestimmungsrechte im Entwurf gesichert?\",\"kind\":\"list\",\"hint\":\"Erfassungssystem, Höchstgrenzen, Kontroll- und Evaluationsrechte\"},{\"point\":2,\"ask\":\"Zeitplan bis März: Abstimmungstermin, Schulungen, Start, Evaluationszeitpunkt?\",\"kind\":\"date\",\"hint\":\"Konkrete Daten je Meilenstein\"}],\"palette\":\"harbor\",\"paletteWhy\":\"Ruhig, sachlich, vertrauenswürdig – passend für partnerschaftliche Verhandlung.\"}\n"
+      },
+      "fails": [],
+      "pass": true
+    }
+  ]
+}

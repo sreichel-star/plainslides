@@ -1,0 +1,14 @@
+T03 PASS 8s 
+T04 PASS 10s 
+T07 PASS 10s 
+T02 PASS 25s 
+T05 PASS 31s 
+T08 PASS 23s 
+T01 PASS 34s 
+T06 PASS 49s 
+T10 FAIL 32s hard lint issues after repair: s4 Title is 11 words; max 10
+T12 PASS 24s 
+T11 PASS 39s 
+T09 PASS 12s 
+
+HIT RATE 11/12

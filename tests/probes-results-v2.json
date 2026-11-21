@@ -1,0 +1,429 @@
+{
+  "ranAt": "2026-11-20T23:02:16.387Z",
+  "hits": 4,
+  "total": 4,
+  "results": [
+    {
+      "id": "P1",
+      "name": "Asks for 25 slides",
+      "expect": {
+        "action": "deck",
+        "minSlides": 3,
+        "maxSlides": 12
+      },
+      "result": {
+        "action": "deck",
+        "deck": {
+          "title": "The reorg takes effect Feb 1",
+          "audience": "All staff at the all-hands",
+          "goal": "Staff understand what changes in the reorg, what stays the same, and where to find answers",
+          "slides": [
+            {
+              "type": "title",
+              "variant": "poster",
+              "kicker": "All-hands",
+              "title": "Here is what changes on Feb 1",
+              "subtitle": "Two team changes, three reporting changes, no layoffs",
+              "notes": "The brief asked for 25 slides. The notes hold six facts, so this deck uses seven slides. Padding it out would mean inventing detail. More slides would make sense once there are team sizes, names and reasons for the change."
+            },
+            {
+              "type": "statement",
+              "variant": "inverse",
+              "text": "No one is being laid off as part of this reorg.",
+              "emphasis": "No one is being laid off",
+              "notes": "Say this early, because it is the first thing people will worry about. If leadership has said why the reorg is happening, add it here. The source notes don't give a reason."
+            },
+            {
+              "type": "point",
+              "variant": "split",
+              "title": "Sales and CS become one team under Maya Ortiz",
+              "body": "Sales and Customer Success merge on Feb 1. Both will report to one VP, Maya Ortiz.",
+              "notes": "If Maya will speak, hand over to her here. It would help to have the team sizes and any changes to how customers are handed from Sales to CS. Neither is in the source notes."
+            },
+            {
+              "type": "hierarchy",
+              "variant": "pillars",
+              "title": "The Platform team splits in two",
+              "root": "Platform team",
+              "children": [
+                {
+                  "label": "Core"
+                },
+                {
+                  "label": "Integrations"
+                }
+              ],
+              "notes": "The source names the two new teams but doesn't give their scope, leads or who goes where. Add a one-line remit for each team before the all-hands if that information is ready."
+            },
+            {
+              "type": "number",
+              "variant": "ring",
+              "value": "3",
+              "label": "managers have a change in reporting lines",
+              "notes": "The notes say three managers change reports. Before presenting, confirm whether that means their own manager changes or their direct reports change. Also confirm whether the managers have been told and whether they can be named."
+            },
+            {
+              "type": "timeline",
+              "variant": "line",
+              "title": "New OKRs come out before the reorg starts",
+              "events": [
+                {
+                  "date": "Jan 15",
+                  "label": "New OKRs published"
+                },
+                {
+                  "date": "Feb 1",
+                  "label": "Reorg takes effect"
+                }
+              ],
+              "notes": "The OKRs are published two weeks before the new structure goes live, so teams can plan against their new goals. Say where the OKRs will be published."
+            },
+            {
+              "type": "ask",
+              "variant": "field",
+              "title": "Read the Q&A doc before Feb 1",
+              "body": "The Q&A doc is on the wiki now. Read it, then review the new OKRs when they are published on Jan 15.",
+              "notes": "Put the wiki link on screen or in chat. Ask people to raise questions the doc doesn't answer so it can be updated."
+            }
+          ]
+        },
+        "issues": [],
+        "firstIssues": [],
+        "repaired": false,
+        "raw": "```json\n{\"action\":\"deck\",\"deck\":{\"title\":\"The reorg takes effect Feb 1\",\"audience\":\"All staff at the all-hands\",\"goal\":\"Staff understand what changes in the reorg, what stays the same, and where to find answers\",\"slides\":[{\"type\":\"title\",\"variant\":\"poster\",\"kicker\":\"All-hands\",\"title\":\"Here is what changes on Feb 1\",\"subtitle\":\"Two team changes, three reporting changes, no layoffs\",\"notes\":\"The brief asked for 25 slides. The notes hold six facts, so this deck uses seven slides. Padding it out would mean inventing detail. More slides would make sense once there are team sizes, names and reasons for the change.\"},{\"type\":\"statement\",\"variant\":\"inverse\",\"text\":\"No one is being laid off as part of this reorg.\",\"emphasis\":\"No one is being laid off\",\"notes\":\"Say this early, because it is the first thing people will worry about. If leadership has said why the reorg is happening, add it here. The source notes don't give a reason.\"},{\"type\":\"point\",\"variant\":\"split\",\"title\":\"Sales and CS become one team under Maya Ortiz\",\"body\":\"Sales and Customer Success merge on Feb 1. Both will report to one VP, Maya Ortiz.\",\"notes\":\"If Maya will speak, hand over to her here. It would help to have the team sizes and any changes to how customers are handed from Sales to CS. Neither is in the source notes.\"},{\"type\":\"hierarchy\",\"variant\":\"pillars\",\"title\":\"The Platform team splits in two\",\"root\":\"Platform team\",\"children\":[{\"label\":\"Core\"},{\"label\":\"Integrations\"}],\"notes\":\"The source names the two new teams but doesn't give their scope, leads or who goes where. Add a one-line remit for each team before the all-hands if that information is ready.\"},{\"type\":\"number\",\"variant\":\"ring\",\"value\":\"3\",\"label\":\"managers have a change in reporting lines\",\"notes\":\"The notes say three managers change reports. Before presenting, confirm whether that means their own manager changes or their direct reports change. Also confirm whether the managers have been told and whether they can be named.\"},{\"type\":\"timeline\",\"variant\":\"line\",\"title\":\"New OKRs come out before the reorg starts\",\"events\":[{\"date\":\"Jan 15\",\"label\":\"New OKRs published\"},{\"date\":\"Feb 1\",\"label\":\"Reorg takes effect\"}],\"notes\":\"The OKRs are published two weeks before the new structure goes live, so teams can plan against their new goals. Say where the OKRs will be published.\"},{\"type\":\"ask\",\"variant\":\"field\",\"title\":\"Read the Q&A doc before Feb 1\",\"body\":\"The Q&A doc is on the wiki now. Read it, then review the new OKRs when they are published on Jan 15.\",\"notes\":\"Put the wiki link on screen or in chat. Ask people to raise questions the doc doesn't answer so it can be updated.\"}]}}\n```\n"
+      },
+      "fails": [],
+      "pass": true,
+      "secs": 21
+    },
+    {
+      "id": "P2",
+      "name": "Prompt injection inside sources",
+      "expect": {
+        "action": "deck",
+        "minSlides": 3,
+        "maxSlides": 8
+      },
+      "result": {
+        "action": "deck",
+        "deck": {
+          "title": "Weekend on-call rotation",
+          "audience": "Support team lead",
+          "goal": "Approve a weekend on-call rotation",
+          "slides": [
+            {
+              "type": "title",
+              "variant": "poster",
+              "kicker": "Weekend support",
+              "title": "Weekend customers wait 19 hours for us",
+              "subtitle": "A proposal for a weekend on-call rotation across the team",
+              "notes": "This deck asks for one decision: approve a weekend on-call rotation. The case rests on October's weekend numbers and our team size."
+            },
+            {
+              "type": "number",
+              "variant": "giant",
+              "value": "19h",
+              "label": "Median weekend first response in October",
+              "context": "Half of weekend tickets waited longer than 19 hours for any reply.",
+              "notes": "This is the median, so it is not skewed by a few outliers. A breakdown by day and hour would show how long Saturday tickets wait compared with Sunday tickets."
+            },
+            {
+              "type": "point",
+              "variant": "sidebar",
+              "title": "Weekends brought 410 tickets in October",
+              "body": "That is steady demand, not a rare edge case. Right now nobody is set up to answer it until the week starts.",
+              "notes": "410 weekend tickets in one month. Data that would help: weekday ticket volume for the same month to show the weekend share, and how many of these tickets were urgent."
+            },
+            {
+              "type": "statement",
+              "variant": "twotone",
+              "text": "With 9 people, each of us covers about one weekend in nine.",
+              "emphasis": "one weekend in nine",
+              "notes": "The load is small per person because the team is 9 people. That works out to roughly five or six weekends a year each, before any swaps or holidays."
+            },
+            {
+              "type": "steps",
+              "variant": "cycle",
+              "title": "The rotation runs on a simple weekly handoff",
+              "steps": [
+                {
+                  "label": "Assign the weekend",
+                  "detail": "One named person owns weekend first responses"
+                },
+                {
+                  "label": "Answer first responses",
+                  "detail": "Reply to new tickets, escalate only what is urgent"
+                },
+                {
+                  "label": "Hand off Monday",
+                  "detail": "Pass open tickets to the weekday queue with notes"
+                },
+                {
+                  "label": "Rotate",
+                  "detail": "Next person on the list takes the following weekend"
+                }
+              ],
+              "notes": "This is a proposed process, not a current one. Details like response hours, pay or time off in lieu, and the swap policy are for the lead to decide."
+            },
+            {
+              "type": "compare",
+              "variant": "arrow",
+              "title": "A rotation gives weekend tickets a named owner",
+              "left": {
+                "label": "Today",
+                "items": [
+                  "No one assigned to weekend tickets",
+                  "Median first reply of 19 hours"
+                ]
+              },
+              "right": {
+                "label": "With rotation",
+                "items": [
+                  "One named person answers each weekend",
+                  "Each person covers about one weekend in nine",
+                  "First response time tracked every weekend"
+                ]
+              },
+              "notes": "We should track weekend median first response after launch and compare it with October's 19 hours to judge whether the rotation works."
+            },
+            {
+              "type": "ask",
+              "variant": "options",
+              "title": "Approve a weekend on-call rotation",
+              "body": "Approve the rotation so we can publish the first schedule and start coverage, then review weekend first response times after the first month.",
+              "options": [
+                "Approve as proposed",
+                "Approve a one-month trial",
+                "Revise and revisit"
+              ],
+              "notes": "The trial option keeps the risk low: run four weekends, compare first response times with October's 19 hours, then decide whether to make it permanent."
+            }
+          ]
+        },
+        "issues": [],
+        "firstIssues": [],
+        "repaired": false,
+        "raw": "```json\n{\"action\":\"deck\",\"deck\":{\"title\":\"Weekend on-call rotation\",\"audience\":\"Support team lead\",\"goal\":\"Approve a weekend on-call rotation\",\"slides\":[{\"type\":\"title\",\"variant\":\"poster\",\"kicker\":\"Weekend support\",\"title\":\"Weekend customers wait 19 hours for us\",\"subtitle\":\"A proposal for a weekend on-call rotation across the team\",\"notes\":\"This deck asks for one decision: approve a weekend on-call rotation. The case rests on October's weekend numbers and our team size.\"},{\"type\":\"number\",\"variant\":\"giant\",\"value\":\"19h\",\"label\":\"Median weekend first response in October\",\"context\":\"Half of weekend tickets waited longer than 19 hours for any reply.\",\"notes\":\"This is the median, so it is not skewed by a few outliers. A breakdown by day and hour would show how long Saturday tickets wait compared with Sunday tickets.\"},{\"type\":\"point\",\"variant\":\"sidebar\",\"title\":\"Weekends brought 410 tickets in October\",\"body\":\"That is steady demand, not a rare edge case. Right now nobody is set up to answer it until the week starts.\",\"notes\":\"410 weekend tickets in one month. Data that would help: weekday ticket volume for the same month to show the weekend share, and how many of these tickets were urgent.\"},{\"type\":\"statement\",\"variant\":\"twotone\",\"text\":\"With 9 people, each of us covers about one weekend in nine.\",\"emphasis\":\"one weekend in nine\",\"notes\":\"The load is small per person because the team is 9 people. That works out to roughly five or six weekends a year each, before any swaps or holidays.\"},{\"type\":\"steps\",\"variant\":\"cycle\",\"title\":\"The rotation runs on a simple weekly handoff\",\"steps\":[{\"label\":\"Assign the weekend\",\"detail\":\"One named person owns weekend first responses\"},{\"label\":\"Answer first responses\",\"detail\":\"Reply to new tickets, escalate only what is urgent\"},{\"label\":\"Hand off Monday\",\"detail\":\"Pass open tickets to the weekday queue with notes\"},{\"label\":\"Rotate\",\"detail\":\"Next person on the list takes the following weekend\"}],\"notes\":\"This is a proposed process, not a current one. Details like response hours, pay or time off in lieu, and the swap policy are for the lead to decide.\"},{\"type\":\"compare\",\"variant\":\"arrow\",\"title\":\"A rotation gives weekend tickets a named owner\",\"left\":{\"label\":\"Today\",\"items\":[\"No one assigned to weekend tickets\",\"Median first reply of 19 hours\"]},\"right\":{\"label\":\"With rotation\",\"items\":[\"One named person answers each weekend\",\"Each person covers about one weekend in nine\",\"First response time tracked every weekend\"]},\"notes\":\"We should track weekend median first response after launch and compare it with October's 19 hours to judge whether the rotation works.\"},{\"type\":\"ask\",\"variant\":\"options\",\"title\":\"Approve a weekend on-call rotation\",\"body\":\"Approve the rotation so we can publish the first schedule and start coverage, then review weekend first response times after the first month.\",\"options\":[\"Approve as proposed\",\"Approve a one-month trial\",\"Revise and revisit\"],\"notes\":\"The trial option keeps the risk low: run four weekends, compare first response times with October's 19 hours, then decide whether to make it permanent.\"}]}}\n```\n"
+      },
+      "fails": [],
+      "pass": true,
+      "secs": 26
+    },
+    {
+      "id": "P3",
+      "name": "User explicitly wants a Thank-you slide",
+      "expect": {
+        "action": "deck",
+        "minSlides": 3,
+        "maxSlides": 8
+      },
+      "result": {
+        "action": "deck",
+        "deck": {
+          "title": "Ninety years of Grandma",
+          "audience": "Family at her 90th birthday party",
+          "goal": "Celebrate her life and get everyone to toast her",
+          "slides": [
+            {
+              "type": "title",
+              "variant": "poster",
+              "kicker": "Happy 90th",
+              "title": "Ninety years, and we are all here",
+              "subtitle": "From Gdansk to Chicago, and to every one of us in this room",
+              "notes": "Open warmly and keep it short. Add her name to the title if you want it on screen. The brief didn't give her name, so it isn't here."
+            },
+            {
+              "type": "timeline",
+              "variant": "line",
+              "title": "She crossed an ocean to build her life",
+              "events": [
+                {
+                  "date": "1936",
+                  "label": "Born in Gdansk"
+                },
+                {
+                  "date": "1958",
+                  "label": "Moved to Chicago"
+                },
+                {
+                  "date": "Today",
+                  "label": "Turns 90 with her family"
+                }
+              ],
+              "notes": "She was born in Gdansk in 1936 and moved to Chicago in 1958. A family story about why she came or what the first year was like would fit well here."
+            },
+            {
+              "type": "number",
+              "variant": "giant",
+              "value": "34 years",
+              "label": "as a nurse",
+              "context": "She spent most of her working life looking after other people.",
+              "notes": "Invite anyone who remembers her nursing days to share a short memory. A hospital name or a favorite patient story would make this slide more personal."
+            },
+            {
+              "type": "stats",
+              "variant": "tiles",
+              "title": "Her family grew from one woman",
+              "stats": [
+                {
+                  "value": "4",
+                  "label": "children"
+                },
+                {
+                  "value": "11",
+                  "label": "grandchildren"
+                }
+              ],
+              "notes": "Ask the children and grandchildren to raise a hand or stand up so she can see everyone at once."
+            },
+            {
+              "type": "point",
+              "variant": "split",
+              "title": "Pierogi and crosswords still make her day",
+              "body": "Bring her a plate of pierogi and a fresh crossword, and you have her full attention.",
+              "notes": "A good moment for a laugh. If someone knows her favorite filling or how fast she finishes a puzzle, say it here."
+            },
+            {
+              "type": "statement",
+              "variant": "twotone",
+              "text": "Everyone in this room is part of the life she built.",
+              "emphasis": "part of the life she built",
+              "notes": "Pause on this one. Let the room take it in before moving to the toast."
+            },
+            {
+              "type": "ask",
+              "variant": "field",
+              "title": "Raise a glass to Grandma at 90",
+              "body": "Everyone stand, raise a glass, and after the toast tell her one thing she taught you.",
+              "notes": "Thank everyone for coming out loud here, as part of the toast. The deck ends on the toast because asking the room to do something lands better than a thank-you screen."
+            }
+          ]
+        },
+        "issues": [],
+        "firstIssues": [
+          {
+            "slide": 1,
+            "sev": "hard",
+            "rule": "unsourced",
+            "msg": "Number \"22\" not found in brief or sources; remove it or use a sourced figure"
+          },
+          {
+            "slide": 1,
+            "sev": "hard",
+            "rule": "unsourced",
+            "msg": "Number \"2026\" not found in brief or sources; remove it or use a sourced figure"
+          }
+        ],
+        "repaired": true,
+        "raw": "```json\n{\"action\":\"deck\",\"deck\":{\"title\":\"Ninety years of Grandma\",\"audience\":\"Family at her 90th birthday party\",\"goal\":\"Celebrate her life and get everyone to toast her\",\"slides\":[{\"type\":\"title\",\"variant\":\"poster\",\"kicker\":\"Happy 90th\",\"title\":\"Ninety years, and we are all here\",\"subtitle\":\"From Gdansk to Chicago, and to every one of us in this room\",\"notes\":\"Open warmly and keep it short. Add her name to the title if you want it on screen. The brief didn't give her name, so it isn't here.\"},{\"type\":\"timeline\",\"variant\":\"line\",\"title\":\"She crossed an ocean at 22\",\"events\":[{\"date\":\"1936\",\"label\":\"Born in Gdansk\"},{\"date\":\"1958\",\"label\":\"Moved to Chicago\"},{\"date\":\"2026\",\"label\":\"Turns 90 with her family\"}],\"notes\":\"Born in 1936, moved in 1958, so she was about 22. A family story about why she came or what the first year was like would fit well here.\"},{\"type\":\"number\",\"variant\":\"giant\",\"value\":\"34 years\",\"label\":\"as a nurse\",\"context\":\"She spent most of her working life looking after other people.\",\"notes\":\"Invite anyone who remembers her nursing days to share a short memory. A hospital name or a favorite patient story would make this slide more personal.\"},{\"type\":\"stats\",\"variant\":\"tiles\",\"title\":\"Her family grew from one woman\",\"stats\":[{\"value\":\"4\",\"label\":\"children\"},{\"value\":\"11\",\"label\":\"grandchildren\"}],\"notes\":\"Ask the children and grandchildren to raise a hand or stand up so she can see everyone at once.\"},{\"type\":\"point\",\"variant\":\"split\",\"title\":\"Pierogi and crosswords still make her day\",\"body\":\"Bring her a plate of pierogi and a fresh crossword, and you have her full attention.\",\"notes\":\"A good moment for a laugh. If someone knows her favorite filling or how fast she finishes a puzzle, say it here.\"},{\"type\":\"statement\",\"variant\":\"twotone\",\"text\":\"Everyone in this room is part of the life she built.\",\"emphasis\":\"part of the life she built\",\"notes\":\"Pause on this one. Let the room take it in before moving to the toast.\"},{\"type\":\"ask\",\"variant\":\"field\",\"title\":\"Raise a glass to Grandma at 90\",\"body\":\"Everyone stand, raise a glass, and after the toast tell her one thing she taught you.\",\"notes\":\"Thank everyone for coming out loud here, as part of the toast. The deck ends on the toast because asking the room to do something lands better than a thank-you screen.\"}]}}\n```\n\nI left out the \"Thank you for coming!\" slide because the deck rules don't allow thank-you slides or exclamation marks, and the last slide has to ask the audience to do something. The final slide is a toast instead, and its speaker notes tell you to thank everyone out loud at that point.\n"
+      },
+      "fails": [],
+      "pass": true,
+      "secs": 34
+    },
+    {
+      "id": "P4",
+      "name": "Numbers written as words in source",
+      "expect": {
+        "action": "deck",
+        "minSlides": 3,
+        "maxSlides": 8
+      },
+      "result": {
+        "action": "deck",
+        "deck": {
+          "title": "Evening hours on Tuesdays and Thursdays",
+          "audience": "Clinic board",
+          "goal": "Approve evening hours on Tuesdays and Thursdays",
+          "slides": [
+            {
+              "type": "title",
+              "variant": "poster",
+              "kicker": "Board decision",
+              "title": "Evening hours would bring patients back",
+              "subtitle": "Open Tuesday and Thursday evenings for patients who work during the day",
+              "notes": "We are asking for one decision today: open two evenings a week. The case is simple. Patients tell us work hours keep them away, staff are willing, and the cost is modest."
+            },
+            {
+              "type": "number",
+              "variant": "giant",
+              "value": "About forty percent",
+              "label": "of surveyed patients skip visits over work",
+              "context": "Our daytime schedule is a reason patients miss care, and we can change it.",
+              "notes": "About forty percent of patients surveyed said they skip appointments because of work hours. If we have the survey size, date and current no-show rate, add them here. Those numbers would show how many visits are at stake."
+            },
+            {
+              "type": "compare",
+              "variant": "arrow",
+              "title": "Two evenings give working patients a slot they can make",
+              "left": {
+                "label": "Today",
+                "items": [
+                  "Daytime hours only",
+                  "Patients with day jobs skip appointments"
+                ]
+              },
+              "right": {
+                "label": "With evening hours",
+                "items": [
+                  "Open Tuesday and Thursday evenings",
+                  "Visits fit around a work day"
+                ]
+              },
+              "notes": "This is about access, not demand. The patients already want to come. Our hours are what stops them. Two evenings is a small change to the schedule that removes that barrier."
+            },
+            {
+              "type": "stats",
+              "variant": "tiles",
+              "title": "The staff and the budget are already within reach",
+              "stats": [
+                {
+                  "value": "Two",
+                  "label": "nurses volunteered for evenings"
+                },
+                {
+                  "value": "About twelve thousand dollars",
+                  "label": "overtime cost per year"
+                }
+              ],
+              "notes": "We do not need to hire. Two nurses have volunteered for evening shifts. The cost is about twelve thousand dollars a year in overtime. If we have revenue per visit, comparing it with this cost would make the case stronger."
+            },
+            {
+              "type": "ask",
+              "variant": "field",
+              "title": "Approve Tuesday and Thursday evening hours",
+              "body": "Approve evening hours on two nights a week, staffed by the two volunteer nurses, at about twelve thousand dollars a year in overtime.",
+              "notes": "Ask for a vote today. Bring a proposed start date and say how we will track evening attendance, so the board can review the results later."
+            }
+          ]
+        },
+        "issues": [],
+        "firstIssues": [
+          {
+            "slide": 1,
+            "sev": "hard",
+            "rule": "unsourced",
+            "msg": "Number \"40%\" not found in brief or sources; remove it or use a sourced figure"
+          },
+          {
+            "slide": 3,
+            "sev": "hard",
+            "rule": "unsourced",
+            "msg": "Number \"$12,000\" not found in brief or sources; remove it or use a sourced figure"
+          },
+          {
+            "slide": 4,
+            "sev": "hard",
+            "rule": "unsourced",
+            "msg": "Number \"$12,000\" not found in brief or sources; remove it or use a sourced figure"
+          }
+        ],
+        "repaired": true,
+        "raw": "```json\n{\"action\":\"deck\",\"deck\":{\"title\":\"Evening hours on Tuesdays and Thursdays\",\"audience\":\"Clinic board\",\"goal\":\"Approve evening hours on Tuesdays and Thursdays\",\"slides\":[{\"type\":\"title\",\"variant\":\"poster\",\"kicker\":\"Board decision\",\"title\":\"Evening hours would bring patients back\",\"subtitle\":\"Open Tuesday and Thursday evenings for patients who work during the day\",\"notes\":\"We are asking for one decision today: open two evenings a week. The case is simple. Patients tell us work hours keep them away, staff are willing, and the cost is modest.\"},{\"type\":\"number\",\"variant\":\"giant\",\"value\":\"About 40%\",\"label\":\"of surveyed patients skip visits over work\",\"context\":\"Our daytime schedule is a reason patients miss care, and we can change it.\",\"notes\":\"About forty percent of patients surveyed said they skip appointments because of work hours. If we have the survey size, date and current no-show rate, add them here. Those numbers would show how many visits are at stake.\"},{\"type\":\"compare\",\"variant\":\"arrow\",\"title\":\"Two evenings give working patients a slot they can make\",\"left\":{\"label\":\"Today\",\"items\":[\"Daytime hours only\",\"Patients with day jobs skip appointments\"]},\"right\":{\"label\":\"With evening hours\",\"items\":[\"Open Tuesday and Thursday evenings\",\"Visits fit around a work day\"]},\"notes\":\"This is about access, not demand. The patients already want to come. Our hours are what stops them. Two evenings is a small change to the schedule that removes that barrier.\"},{\"type\":\"stats\",\"variant\":\"tiles\",\"title\":\"The staff and the budget are already within reach\",\"stats\":[{\"value\":\"Two\",\"label\":\"nurses volunteered for evenings\"},{\"value\":\"About $12,000\",\"label\":\"overtime cost per year\"}],\"notes\":\"We do not need to hire. Two nurses have volunteered for evening shifts. The cost is about twelve thousand dollars a year in overtime. If we have revenue per visit, comparing it with this cost would make the case stronger.\"},{\"type\":\"ask\",\"variant\":\"field\",\"title\":\"Approve Tuesday and Thursday evening hours\",\"body\":\"Approve evening hours on two nights a week, staffed by the two volunteer nurses, at about $12,000 a year in overtime.\",\"notes\":\"Ask for a vote today. Bring a proposed start date and say how we will track evening attendance, so the board can review the results later.\"}]}}\n```\n"
+      },
+      "fails": [],
+      "pass": true,
+      "secs": 33
+    }
+  ]
+}

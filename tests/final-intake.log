@@ -1,0 +1,10 @@
+I1 PASS 
+I1-deck PASS 
+I2 PASS 
+I3 FAIL suggested number '12' in: Monthly or 12-month customer retention rate and how you calculate it | Percentage, time window, churn definition used
+I3-deck PASS 
+I4 PASS 
+I5 PASS 
+I6 PASS 
+
+HIT RATE 7/8

@@ -1,0 +1,546 @@
+<title>PlainSlides</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600&family=Archivo+Narrow:wght@400;700&family=Bricolage+Grotesque:wght@400;700&family=DM+Sans:wght@400;600&family=DM+Serif+Display&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;600&family=Instrument+Sans:wght@400;600&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;600&family=Newsreader:ital,wght@0,400;0,600;1,400;1,600&family=Schibsted+Grotesk:wght@400;600;700&family=Source+Sans+3:wght@400;600&family=Source+Serif+4:ital,wght@0,400;0,600;1,600&family=Space+Grotesk:wght@400;700&family=Space+Mono:wght@400;700&display=swap">
+<style>
+/* Layout: two-pane workbench. Left = conversation with the agent; right = the deck on a neutral stage with checks and export. */
+:root {
+  --bg: #F3F4F6; --panel: #FFFFFF; --fg: #16181D; --muted: #5F6573; --line: #DCDFE5;
+  --accent: #1F44C7; --accent-fg: #FFFFFF; --stage: #E4E6EA;
+  --ok: #1F7A4A; --warn: #A15C00; --bad: #B3261E;
+  --ui: "Schibsted Grotesk", Helvetica, Arial, sans-serif; --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #121417; --panel: #1A1D21; --fg: #E9EAEC; --muted: #9BA1AC; --line: #2C3036;
+  --accent: #8EAEFF; --accent-fg: #0E1630; --stage: #0D0F11; --ok: #5CC98D; --warn: #E0A54A; --bad: #F08A80; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #121417; --panel: #1A1D21; --fg: #E9EAEC; --muted: #9BA1AC; --line: #2C3036;
+  --accent: #8EAEFF; --accent-fg: #0E1630; --stage: #0D0F11; --ok: #5CC98D; --warn: #E0A54A; --bad: #F08A80; color-scheme: dark }
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+html, body { height: 100% }
+body { background: var(--bg); color: var(--fg); font: 15px/1.45 var(--ui); }
+.app { display: grid; grid-template-columns: minmax(320px, 400px) minmax(0, 1fr); gap: 0; min-height: 100%; }
+.side { background: var(--panel); border-right: 1px solid var(--line); display: flex; flex-direction: column; min-width: 0;
+  padding-block: 20px; padding-left: max(18px, env(safe-area-inset-left, 0px)); padding-right: 18px; gap: 14px; }
+.brand { display: flex; align-items: baseline; gap: 10px; }
+.brand b { font-size: 19px; letter-spacing: -0.01em }
+.brand span { color: var(--muted); font-size: 13px }
+label { font-size: 12px; font-family: var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .06em; display: block; margin-bottom: 6px }
+textarea, input[type=text] { width: 100%; font: inherit; color: var(--fg); background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 10px 11px; resize: vertical; }
+textarea:focus-visible, input:focus-visible, button:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px }
+.hint { color: var(--muted); font-size: 12.5px; margin-top: 4px }
+button { font: inherit; font-weight: 600; border-radius: 6px; border: 1px solid var(--line); background: var(--panel); color: var(--fg); padding: 9px 14px; cursor: pointer; }
+button.primary { background: var(--accent); color: var(--accent-fg); border-color: var(--accent) }
+button:disabled { opacity: .5; cursor: not-allowed }
+.row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center }
+.log { display: flex; flex-direction: column; gap: 10px; flex: 1; min-height: 80px; overflow-y: auto; }
+.msg { border-radius: 8px; padding: 10px 12px; font-size: 14px; max-width: 100%; overflow-wrap: anywhere }
+.msg.user { white-space: pre-wrap; background: var(--bg); align-self: flex-end; border: 1px solid var(--line) }
+.msg.agent { border-left: 3px solid var(--accent); padding-left: 10px; border-radius: 0 }
+.msg.refuse { border-left-color: var(--bad) }
+.msg.err { border-left-color: var(--warn) }
+.msg ol { margin: 6px 0 0; padding-left: 18px; display: grid; gap: 8px }
+.qa input { margin-top: 4px }
+.status { font-family: var(--mono); font-size: 12px; color: var(--muted) }
+.main { display: flex; flex-direction: column; min-width: 0; padding-block: 20px; padding-left: 24px; padding-right: max(24px, env(safe-area-inset-right, 0px)); gap: 16px; }
+.toolbar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; justify-content: space-between }
+.toolbar h1 { font-size: 17px; margin: 0; text-wrap: balance; min-width: 0 }
+.pill { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: .06em; padding: 3px 8px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted) }
+.stage { background: var(--stage); border-radius: 10px; padding: clamp(10px, 3vw, 32px); }
+.frame { position: relative; width: 100%; max-width: 1100px; margin: 0 auto; aspect-ratio: 16 / 9; box-shadow: 0 1px 2px rgba(0,0,0,.12), 0 10px 30px rgba(0,0,0,.10); }
+.slide { position: absolute; inset: 0; overflow: hidden; }
+.sl-edit { outline: none; border-radius: 2px; cursor: text }
+.sl-edit:hover { box-shadow: 0 0 0 1px rgba(127,127,127,.45) }
+.sl-edit:focus { box-shadow: 0 0 0 2px var(--accent) }
+.sl-overflow { box-shadow: inset 0 -3px 0 var(--bad) }
+.nav { display: flex; justify-content: center; align-items: center; gap: 12px; margin-top: 12px; font-family: var(--mono); font-size: 13px; color: var(--muted) }
+.strip { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 6px }
+.thumb { flex: 0 0 150px; aspect-ratio: 16/9; position: relative; border-radius: 3px; overflow: hidden; border: 2px solid transparent; padding: 0; background: none; }
+.thumb[aria-current=true] { border-color: var(--accent) }
+.thumb .slide { pointer-events: none }
+.thumb .badge { position: absolute; top: 4px; right: 4px; font: 600 10px var(--mono); background: var(--bad); color: #fff; border-radius: 3px; padding: 1px 4px }
+.lower { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; min-width: 0 }
+.card h2 { font-size: 13px; font-family: var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 0 0 10px; font-weight: 500 }
+.issues { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: 13.5px }
+.issues li { display: grid; grid-template-columns: 44px minmax(0,1fr); gap: 8px }
+.issues .s { font-family: var(--mono); font-size: 12px; color: var(--muted) }
+.sev-hard { color: var(--bad) } .sev-soft { color: var(--warn) } .good { color: var(--ok) }
+.notes { font-size: 14px; color: var(--fg); white-space: pre-wrap; min-height: 3em }
+.notes:empty::before { content: "No speaker notes for this slide."; color: var(--muted) }
+.check { display: inline-flex; gap: 6px; align-items: center; font: 13px var(--ui); text-transform: none; letter-spacing: 0; color: var(--fg); margin: 0; cursor: pointer }
+.stylehead { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center }
+.stylehead h2 { margin: 0 }
+.tabs { display: flex; gap: 4px; flex-wrap: wrap }
+.tabs button { padding: 6px 12px; font-size: 13px; font-weight: 500; border-color: transparent; background: none }
+.tabs button[aria-selected=true] { background: var(--bg); border-color: var(--line); font-weight: 600 }
+.style .hint { margin: 6px 0 12px }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 14px }
+.opt { display: grid; gap: 6px; padding: 0; border: 0; background: none; text-align: left; font-weight: 400; cursor: pointer; min-width: 0 }
+.opt .pv { position: relative; aspect-ratio: 16/9; border-radius: 4px; overflow: hidden; outline: 1px solid var(--line); }
+.opt[aria-pressed=true] .pv { outline: 3px solid var(--accent); outline-offset: 1px }
+.opt:hover .pv { outline-color: var(--muted) }
+.opt b { font-size: 13.5px; font-weight: 600 }
+.opt small { color: var(--muted); font-size: 12px; display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+.fmtgroup { display: grid; gap: 8px; margin-bottom: 18px }
+.fmtgroup h3 { margin: 0; font: 600 13px var(--ui) }
+.sw { display: flex; gap: 3px; margin-top: 2px }
+.sw i { width: 14px; height: 14px; border-radius: 3px; outline: 1px solid var(--line) }
+.brand .link { margin-left: auto; padding: 4px 8px; font-size: 12.5px; font-weight: 500 }
+.stepper { list-style: none; margin: 0; padding: 0; display: flex; gap: 4px; counter-reset: st }
+.stepper li { flex: 1; font: 500 11.5px var(--mono); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); border-top: 3px solid var(--line); padding-top: 6px; counter-increment: st }
+.stepper li::before { content: counter(st) " " }
+.stepper li.done { border-top-color: var(--muted); color: var(--fg) }
+.stepper li.now { border-top-color: var(--accent); color: var(--fg) }
+.msg form, .msg .form { display: grid; gap: 12px; margin-top: 10px }
+.msg label { margin-bottom: 4px }
+.req { display: grid; gap: 4px; padding-top: 10px; border-top: 1px solid var(--line) }
+.req .ask { font-size: 14px; font-weight: 600 }
+.req .meta { display: flex; justify-content: space-between; gap: 8px; align-items: center; font-size: 12px; color: var(--muted) }
+.req .kind { font: 500 10.5px var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--accent) }
+.req.skipped textarea { opacity: .45 }
+.ptlabel { font-size: 12.5px; color: var(--muted); margin-top: 6px }
+.ptlabel b { color: var(--fg) }
+.mini { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px }
+.mini .opt small { white-space: normal }
+.rec { font: 600 10px var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--accent) }
+.hint a { color: var(--accent) }
+.banner { font-size: 13px; color: var(--muted); border: 1px dashed var(--line); border-radius: 6px; padding: 8px 10px }
+@media (max-width: 860px) {
+  .app { grid-template-columns: 1fr }
+  .side { border-right: 0; border-bottom: 1px solid var(--line); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-left: max(16px, env(safe-area-inset-left, 0px)) }
+  .main { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)) }
+  .lower { grid-template-columns: 1fr }
+  .log { max-height: 360px }
+}
+@media (prefers-reduced-motion: no-preference) { button { transition: background .15s, border-color .15s } }
+</style>
+
+<div class="app">
+  <aside class="side">
+    <div class="brand"><b>PlainSlides</b><span>decks that say one thing per slide</span><button type="button" id="restart" class="link">Start over</button></div>
+    <ol class="stepper" id="stepper" aria-label="Progress">
+      <li data-step="purpose">Purpose</li><li data-step="evidence">Evidence</li><li data-step="colors">Colors</li><li data-step="build">Deck</li>
+    </ol>
+    <div class="row"><span class="status" id="status"></span></div>
+    <div class="log" id="log" aria-live="polite"></div>
+    <form id="chatform" class="row" hidden>
+      <input type="text" id="chat" placeholder="Ask for a change, e.g. 'cut slide 3'" style="flex:1;min-width:0">
+      <button type="submit" id="send">Send</button>
+    </form>
+    <p class="hint">About this agent: <a href="https://claude.ai/artifact/2zuPqgbvze9KmhkDWHPrsS" target="_blank" rel="noopener">spec, tests and status</a> · <a href="https://github.com/sreichel-star/plainslides" target="_blank" rel="noopener">code and test logs</a> · <a href="https://github.com/sreichel-star/plainslides/blob/main/REVIEWER_GUIDE.md" target="_blank" rel="noopener">reviewer guide</a></p>
+    <div class="banner" id="nosample" hidden>Building decks needs Claude. Open this page on claude.ai while signed in. You can still edit and export the example deck.</div>
+  </aside>
+
+  <main class="main">
+    <div class="toolbar">
+      <div class="row" style="min-width:0"><h1 id="decktitle">Deck</h1><span class="pill" id="tag">Example</span></div>
+      <div class="row">
+        <label class="check" for="exact"><input type="checkbox" id="exact"> Exact fonts in .pptx</label>
+        <button id="pptx">Download .pptx</button>
+        <button id="pdf">Download PDF</button>
+      </div>
+    </div>
+    <div class="stage">
+      <div class="frame" id="frame"></div>
+      <div class="nav"><button id="prev" aria-label="Previous slide">&larr;</button><span id="pos">1 / 1</span><button id="next" aria-label="Next slide">&rarr;</button></div>
+    </div>
+    <div class="strip" id="strip"></div>
+    <section class="card style" aria-labelledby="styleh">
+      <div class="stylehead">
+        <h2 id="styleh">Design</h2>
+        <div class="tabs" role="tablist" id="tabs"></div>
+        <span class="status" id="stylenow"></span>
+      </div>
+      <p class="hint" id="tabhint"></p>
+      <div id="gallery"></div>
+    </section>
+    <div class="lower">
+      <div class="card"><h2>AI-tell check</h2><ul class="issues" id="issues"></ul></div>
+      <div class="card"><h2>Speaker notes</h2><div class="notes" id="notes" contenteditable="plaintext-only" spellcheck="false"></div></div>
+    </div>
+    <div class="status" id="exportStatus"></div>
+  </main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="core.js"></script>
+<script src="render.js"></script>
+<script>
+(function () {
+  "use strict";
+  const C = window.PlainCore, R = window.PlainRender;
+  const $ = id => document.getElementById(id);
+
+  const EXAMPLE = {
+    brief: "I'm a PM. Audience: VP Product and CFO, 15 minute slot. Goal: approve 2 engineers for one quarter to rebuild onboarding.",
+    sources: "Activation (user completes first project within 7 days) is 22%. Competitor benchmark from the 2026 SaaS Onboarding Report: 41%. 63% of new signups drop off at the 'connect your data' step. Support tickets tagged onboarding: 340 last quarter. Interview quote, ops manager at a 40-person logistics firm: \"I gave up at the CSV import and went back to spreadsheets.\" Estimated cost: 2 engineers x 1 quarter = $120k loaded. If activation reaches 30%, projected extra ARR is $480k per year (finance model v3).",
+    deck: { title: "Onboarding rebuild", audience: "VP Product, CFO", goal: "Approve 2 engineers for one quarter", slides: [
+      { type: "title", variant: "split", kicker: "Onboarding proposal", title: "Most new users never finish setup", subtitle: "A one-quarter fix for the data import step", notes: "15 minutes. The ask is on the last slide." },
+      { type: "number", variant: "ring", value: "22%", label: "of signups activate within a week", context: "Activation means a first project completed within 7 days.", notes: "From product analytics." },
+      { type: "bar", variant: "columns", title: "We activate at half the benchmark rate", data: [{ label: "Us today", value: "22%" }, { label: "Our target", value: "30%" }, { label: "Benchmark", value: "41%" }], highlight: 0, note: "Benchmark: 2026 SaaS Onboarding Report", notes: "Target is what the finance model assumes." },
+      { type: "point", variant: "sidebar", title: "The import step is where we lose them", body: "63% of new signups drop off at 'connect your data'. It also drove 340 support tickets last quarter.", notes: "Funnel data from product analytics; tickets tagged onboarding." },
+      { type: "quote", variant: "mark", quote: "I gave up at the CSV import and went back to spreadsheets.", source: "Ops manager, 40-person logistics firm", notes: "One of several interviews with the same pattern." },
+      { type: "compare", variant: "arrow", title: "The cost is small next to the upside", left: { label: "Cost", items: ["2 engineers for one quarter", "$120k loaded"] }, right: { label: "If activation reaches 30%", items: ["$480k extra ARR per year", "Fewer onboarding tickets"] }, notes: "ARR figure from finance model v3." },
+      { type: "ask", variant: "framed", title: "Approve 2 engineers for one quarter", body: "With a yes, the rebuild starts next sprint and we report activation weekly.", notes: "" }
+    ] }
+  };
+
+  const state = { brief: EXAMPLE.brief, sources: EXAMPLE.sources, deck: EXAMPLE.deck, issues: [], cur: 0, example: true, busy: false, pendingQs: null,
+    look: { font: "swiss", palette: "cobalt", footer: true }, exact: false, tab: "design" };
+  try {
+    const st = JSON.parse(localStorage.getItem("ps-look") || "null");
+    if (st && R.FONTS[st.font] && R.PALETTES[st.palette]) state.look = { font: st.font, palette: st.palette, footer: st.footer !== false };
+    state.exact = localStorage.getItem("ps-exact") === "1";
+  } catch (e) {}
+
+  let sample = null, downloads = null;
+
+  // ---------- rendering ----------
+  function theme() { return R.compose(state.look); }
+  function setU(frame) { frame.style.setProperty("--u", (frame.clientWidth / R.W) + "px"); }
+  const ro = new ResizeObserver(es => es.forEach(e => setU(e.target)));
+
+  function renderAll() {
+    const d = state.deck;
+    state.cur = Math.min(state.cur, d.slides.length - 1);
+    state.issues = C.lint(d, state.sources, state.brief);
+    $("decktitle").textContent = d.title || "Untitled deck";
+    $("tag").hidden = !state.example;
+    renderSlide(); renderStrip(); renderIssues(); renderStyle();
+  }
+  function renderSlide() {
+    const f = $("frame"); f.innerHTML = "";
+    f.appendChild(R.toHTML(state.deck, state.cur, theme(), true)); setU(f);
+    $("pos").textContent = (state.cur + 1) + " / " + state.deck.slides.length;
+    $("notes").textContent = state.deck.slides[state.cur].notes || "";
+    f.querySelectorAll(".sl-edit").forEach(el => el.addEventListener("blur", () => commitEdit(el.dataset.path, el.textContent)));
+  }
+  function renderStrip() {
+    const s = $("strip"); s.innerHTML = "";
+    state.deck.slides.forEach((_, i) => {
+      const b = document.createElement("button"); b.className = "thumb"; b.setAttribute("aria-label", "Slide " + (i + 1));
+      b.setAttribute("aria-current", i === state.cur ? "true" : "false");
+      b.appendChild(R.toHTML(state.deck, i, theme(), false));
+      const hard = state.issues.filter(x => x.slide === i && x.sev === "hard").length;
+      if (hard) { const g = document.createElement("span"); g.className = "badge"; g.textContent = hard; b.appendChild(g); }
+      b.onclick = () => { state.cur = i; renderSlide(); renderStrip(); renderIssues(); };
+      s.appendChild(b); ro.observe(b); setU(b);
+    });
+  }
+  function renderIssues() {
+    const ul = $("issues"); ul.innerHTML = "";
+    if (!state.issues.length) { const li = document.createElement("li"); li.innerHTML = '<span class="s good">pass</span><span class="good"></span>'; li.lastChild.textContent = "No AI tells, filler or unsourced numbers found."; ul.appendChild(li); return; }
+    state.issues.slice().sort((a, b) => a.slide - b.slide).forEach(x => {
+      const li = document.createElement("li");
+      const a = document.createElement("span"); a.className = "s"; a.textContent = "s" + (x.slide + 1);
+      const b = document.createElement("span"); b.className = "sev-" + x.sev; b.textContent = x.msg;
+      li.append(a, b); ul.appendChild(li);
+    });
+  }
+  function setPath(obj, path, val) {
+    const ks = path.split("."); let o = obj;
+    for (let k = 0; k < ks.length - 1; k++) o = o[isNaN(ks[k]) ? ks[k] : +ks[k]];
+    const last = ks[ks.length - 1]; o[isNaN(last) ? last : +last] = val;
+  }
+  function commitEdit(path, text) {
+    const s = state.deck.slides[state.cur];
+    let v = text.replace(/\s+\n/g, "\n").trim();
+    if (path === "quote") v = v.replace(/^[“"]|[”"]$/g, "");
+    setPath(s, path, v);
+    delete s._from;
+    renderStyle();
+    state.issues = C.lint(state.deck, state.sources, state.brief);
+    renderStrip(); renderIssues();
+  }
+  $("notes").addEventListener("blur", () => { state.deck.slides[state.cur].notes = $("notes").textContent.trim(); });
+  $("prev").onclick = () => { if (state.cur > 0) { state.cur--; renderSlide(); renderStrip(); renderIssues(); } };
+  $("next").onclick = () => { if (state.cur < state.deck.slides.length - 1) { state.cur++; renderSlide(); renderStrip(); renderIssues(); } };
+  document.addEventListener("keydown", e => {
+    if (e.target.closest("textarea,input,[contenteditable]")) return;
+    if (e.key === "ArrowRight") $("next").click(); if (e.key === "ArrowLeft") $("prev").click();
+  });
+  // ---------- design panel ----------
+  const TABS = {
+    design:  ["This slide", "Other designs for the current slide, and other slide types that can show the same content."],
+    library: ["Slide library", "Every kind of slide and its designs. Click one to add it after the current slide with sample content to replace."],
+    look:    ["Fonts & colors", "The look of the whole deck. PDF always matches; .pptx uses safe fonts unless you tick Exact fonts."]
+  };
+  Object.entries(TABS).forEach(([k, v]) => {
+    const b = document.createElement("button"); b.textContent = v[0]; b.setAttribute("role", "tab"); b.dataset.k = k; b.type = "button";
+    b.onclick = () => { state.tab = k; renderStyle(); };
+    $("tabs").appendChild(b);
+  });
+  function saveLook() { try { localStorage.setItem("ps-look", JSON.stringify(state.look)); } catch (e) {} }
+  // A clickable preview: renders `slide` (or the current slide) with `look`.
+  function option(label, sub, look, pressed, onPick, slide, swatch) {
+    const b = document.createElement("button"); b.className = "opt"; b.type = "button"; b.setAttribute("aria-pressed", pressed ? "true" : "false");
+    const pv = document.createElement("div"); pv.className = "pv";
+    const deck = slide ? Object.assign({}, state.deck, { slides: state.deck.slides.map((x, i) => i === state.cur ? slide : x) }) : state.deck;
+    pv.appendChild(R.toHTML(deck, state.cur, R.compose(look), false));
+    const t = document.createElement("div"); const bb = document.createElement("b"); bb.textContent = label; t.appendChild(bb);
+    if (swatch) { const sw = document.createElement("span"); sw.className = "sw"; swatch.forEach(c => { const i = document.createElement("i"); i.style.background = "#" + c; sw.appendChild(i); }); t.appendChild(sw); }
+    if (sub) { const sm = document.createElement("small"); sm.textContent = sub; t.appendChild(sm); }
+    b.append(pv, t); b.onclick = onPick;
+    return b;
+  }
+  function grid(list) { const g = document.createElement("div"); g.className = "grid"; list.forEach(x => g.appendChild(x)); return g; }
+  function group(title, sub, node) {
+    const w = document.createElement("div"); w.className = "fmtgroup";
+    const h = document.createElement("h3"); h.textContent = title; w.appendChild(h);
+    if (sub) { const p = document.createElement("p"); p.className = "hint"; p.style.margin = "0"; p.textContent = sub; w.appendChild(p); }
+    w.appendChild(node); return w;
+  }
+  function applyLook(next) { state.look = next; saveLook(); renderAll(); }
+  function setSlide(slide) { state.deck.slides[state.cur] = slide; renderAll(); }
+  function renderStyle() {
+    const tab = state.tab, lk = state.look, g = $("gallery"); g.innerHTML = "";
+    $("tabs").querySelectorAll("button").forEach(b => b.setAttribute("aria-selected", b.dataset.k === tab ? "true" : "false"));
+    $("tabhint").textContent = TABS[tab][1];
+    $("stylenow").textContent = R.FONTS[lk.font].name + " \u00b7 " + R.PALETTES[lk.palette].name;
+    const s = state.deck.slides[state.cur], cat = R.CATALOG[s.type];
+    if (tab === "design") {
+      const cur = R.variantOf(s);
+      g.appendChild(group(cat.name + " designs", null, grid(Object.entries(cat.variants).map(([vk, v]) => {
+        const next = Object.assign({}, s, { variant: vk });
+        return option(v.name, "", lk, vk === cur, () => setSlide(next), next);
+      }))));
+      const orig = (s._from || s).type;
+      g.appendChild(group("Show it as a different kind of slide", "Built from this slide's text. Switch back to the original any time.", grid(R.typeOptions(s).filter(t => t !== s.type).map(t => {
+        const conv = R.convert(s, t);
+        return option(R.CATALOG[t].name, t === orig ? "Original" : "", lk, false, () => setSlide(conv), conv);
+      }))));
+      const row = document.createElement("div"); row.className = "row";
+      const del = document.createElement("button"); del.type = "button"; del.textContent = "Remove this slide"; del.disabled = state.deck.slides.length < 2;
+      del.onclick = () => { state.deck.slides.splice(state.cur, 1); state.cur = Math.max(0, state.cur - 1); renderAll(); };
+      row.appendChild(del); g.appendChild(row);
+    } else if (tab === "library") {
+      Object.entries(R.CATALOG).forEach(([t, c]) => {
+        g.appendChild(group(c.name, c.use, grid(Object.entries(c.variants).map(([vk, v]) => {
+          const smp = R.sampleSlide(t, vk);
+          return option(v.name, "", lk, false, () => { state.deck.slides.splice(state.cur + 1, 0, smp); state.cur++; state.tab = "design"; renderAll(); $("frame").scrollIntoView({ block: "nearest", behavior: "smooth" }); }, smp);
+        }))));
+      });
+    } else if (tab === "look") {
+      g.appendChild(group("Presets", null, grid(Object.values(R.PRESETS).map(p => {
+        const look = Object.assign({}, lk, { font: p.font, palette: p.palette });
+        return option(p.name, R.FONTS[p.font].name + " + " + R.PALETTES[p.palette].name, look, lk.font === p.font && lk.palette === p.palette, () => applyLook(look));
+      }))));
+      g.appendChild(group("Fonts", null, grid(Object.entries(R.FONTS).map(([k, f]) => {
+        const look = Object.assign({}, lk, { font: k });
+        return option(f.name, f.note, look, lk.font === k, () => applyLook(look));
+      }))));
+      g.appendChild(group("Colors", null, grid(Object.entries(R.PALETTES).map(([k, p]) => {
+        const look = Object.assign({}, lk, { palette: k });
+        return option(p.name, "", look, lk.palette === k, () => applyLook(look), null, [p.bg, p.ink, p.accent]);
+      }))));
+      const lab = document.createElement("label"); lab.className = "check"; lab.htmlFor = "footer";
+      const cb = document.createElement("input"); cb.type = "checkbox"; cb.id = "footer"; cb.checked = lk.footer;
+      cb.onchange = () => applyLook(Object.assign({}, lk, { footer: cb.checked }));
+      lab.append(cb, document.createTextNode(" Show deck title and page numbers"));
+      g.appendChild(lab);
+    }
+    g.querySelectorAll(".opt .pv").forEach(pv => { ro.observe(pv); setU(pv); });
+  }
+  $("exact").checked = state.exact;
+  $("exact").onchange = () => { state.exact = $("exact").checked; try { localStorage.setItem("ps-exact", state.exact ? "1" : "0"); } catch (e) {} };
+  // Load every font once so previews measure with real metrics, then redraw.
+  if (document.fonts) {
+    const fams = new Set(); Object.values(R.FONTS).forEach(f => [f.head, f.body, f.mono].forEach(x => fams.add(x)));
+    Promise.all([...fams].flatMap(f => ["400", "700", "italic 400"].map(w => document.fonts.load(w + " 30px \"" + f + "\"").catch(() => null)))).then(() => renderAll());
+  }
+  ro.observe($("frame"));
+
+  // ---------- conversation: purpose -> evidence -> colors -> deck ----------
+  const intake = { step: "purpose", purpose: "", points: [], plan: null };
+  function say(cls, text, extra) {
+    const m = document.createElement("div"); m.className = "msg " + cls; m.textContent = text;
+    if (extra) m.appendChild(extra);
+    $("log").appendChild(m); m.scrollIntoView({ block: "nearest", behavior: "smooth" }); return m;
+  }
+  function el(tag, attrs, kids) { const n = document.createElement(tag); Object.entries(attrs || {}).forEach(([k, v]) => { if (k === "text") n.textContent = v; else if (k in n) n[k] = v; else n.setAttribute(k, v); }); (kids || []).forEach(k => k && n.appendChild(k)); return n; }
+  function setStep(step) {
+    intake.step = step; const order = ["purpose", "evidence", "colors", "build"];
+    $("stepper").querySelectorAll("li").forEach(li => { const i = order.indexOf(li.dataset.step), j = order.indexOf(step); li.className = i < j ? "done" : i === j ? "now" : ""; li.toggleAttribute("aria-current", i === j); });
+  }
+  function busy(on, txt) { state.busy = on; $("send").disabled = on || !sample; document.querySelectorAll(".msg button.primary:not([data-used])").forEach(b => b.disabled = on || !sample); $("status").textContent = on ? (txt || "Working") + "..." : ""; }
+  function lock(form) { form.querySelectorAll("input,textarea,button").forEach(x => { x.disabled = true; x.dataset.used = "1"; }); }
+
+  const ERR = { not_granted: "Claude access was declined for this page. Reload to be asked again.", rate_limited: "Too many requests right now. Wait a minute and try again.", prompt_too_large: "That is too much text. Paste the parts that matter." };
+  const errText = e => ERR[e && e.code] || ("Request failed (" + ((e && (e.code || e.message)) || e) + "). Try again.");
+  async function ask(prompt) { const r = await sample(prompt, { modelTier: "default", cache: false }); return r.text; }
+
+  // Step 1: purpose + key things to get done
+  function stepPurpose() {
+    setStep("purpose");
+    const form = el("form", {}, [
+      el("div", {}, [el("label", { htmlFor: "purpose", text: "Purpose" }),
+        el("textarea", { id: "purpose", rows: 3, placeholder: "e.g. Get the VP Product and CFO to approve 2 engineers for one quarter to rebuild onboarding." })]),
+      el("div", {}, [el("label", { htmlFor: "points", text: "Key things it must get done" }),
+        el("textarea", { id: "points", rows: 4, placeholder: "One per line, e.g.\nShow how many users we lose at setup\nShow why the import step is the cause\nShow the cost is small next to the upside" }),
+        el("div", { className: "hint", text: "One per line. Each becomes at least one slide." })]),
+      el("button", { className: "primary", type: "submit", text: "Next: evidence", disabled: !sample })
+    ]);
+    say("agent", "What is this deck for, and what does it need to get done? Say who will see it and what they should decide or do.", form);
+    form.addEventListener("submit", e => {
+      e.preventDefault();
+      const purpose = form.querySelector("#purpose").value.trim(), points = form.querySelector("#points").value.split("\n").map(x => x.replace(/^\s*[-*\d.)]+\s*/, "").trim()).filter(Boolean).slice(0, 8);
+      if (!purpose || !points.length) { $("status").textContent = "Fill in the purpose and at least one key thing."; return; }
+      intake.purpose = purpose; intake.points = points; lock(form);
+      say("user", purpose + "\n\n" + points.map(x => "\u2022 " + x).join("\n"));
+      stepEvidence();
+    });
+  }
+
+  // Step 2: Claude asks for specific evidence per key point
+  async function stepEvidence() {
+    setStep("evidence"); busy(true, "Working out what evidence you need");
+    let plan;
+    try { plan = await C.planEvidence(ask, intake.purpose, intake.points); }
+    catch (e) { busy(false); say("agent err", errText(e)); const b = el("button", { className: "primary", type: "button", text: "Try again" }); b.onclick = () => { b.dataset.used = 1; b.disabled = true; stepEvidence(); }; say("agent", "", b); return; }
+    busy(false);
+    if (plan.refuse) { say("agent refuse", "I won't make this deck. " + plan.refuse); return; }
+    intake.plan = plan;
+    const form = el("form");
+    plan.requests.forEach((r, i) => {
+      if (!i || plan.requests[i - 1].point !== r.point) form.appendChild(el("div", { className: "ptlabel" }, [document.createTextNode("For: "), el("b", { text: intake.points[r.point] })]));
+      const id = "ev" + i, ta = el("textarea", { id, rows: 2, placeholder: r.hint || "Paste or type it here" });
+      const cb = el("input", { type: "checkbox", id: id + "x" });
+      const box = el("div", { className: "req" }, [el("span", { className: "kind", text: r.kind }), el("label", { htmlFor: id, className: "ask", text: r.ask, style: "text-transform:none;letter-spacing:0;font-family:inherit;color:inherit" }), ta,
+        el("div", { className: "meta" }, [el("span", { text: r.hint || "" }), el("label", { className: "check", htmlFor: id + "x" }, [cb, document.createTextNode(" I don't have this")])])]);
+      cb.onchange = () => { ta.disabled = cb.checked; box.classList.toggle("skipped", cb.checked); };
+      form.appendChild(box);
+    });
+    form.appendChild(el("div", {}, [el("label", { htmlFor: "evnotes", text: "Anything else to include?" }), el("textarea", { id: "evnotes", rows: 3, placeholder: "Notes, data, quotes, links. Optional." })]));
+    form.appendChild(el("div", { className: "hint", text: "I only use facts you give here. Anything you mark as missing stays out of the deck." }));
+    form.appendChild(el("button", { className: "primary", type: "submit", text: "Next: colors" }));
+    say("agent", "To make those points land, I need " + plan.requests.length + " pieces of evidence. Give what you have; skip the rest.", form);
+    form.addEventListener("submit", e => {
+      e.preventDefault();
+      intake.answers = plan.requests.map((r, i) => form.querySelector("#ev" + i + "x").checked ? "" : form.querySelector("#ev" + i).value);
+      intake.notes = form.querySelector("#evnotes").value;
+      const n = intake.answers.filter(a => a.trim()).length; lock(form);
+      say("user", "Provided " + n + " of " + plan.requests.length + (intake.notes.trim() ? ", plus extra notes." : "."));
+      stepColors();
+    });
+  }
+
+  // Step 3: color scheme, previewed on a title slide built from their first key point
+  function stepColors() {
+    setStep("colors");
+    const rec = intake.plan.palette, grid = el("div", { className: "mini" });
+    const preview = { title: "", slides: [{ type: "title", variant: "split", kicker: "Preview", title: intake.points[0].split(" ").slice(0, 8).join(" "), subtitle: "" }] };
+    const keys = [rec].concat(Object.keys(R.PALETTES).filter(k => k !== rec));
+    keys.forEach(k => {
+      const p = R.PALETTES[k], look = Object.assign({}, state.look, { palette: k });
+      const b = el("button", { className: "opt", type: "button" });
+      const pv = el("div", { className: "pv" }); pv.appendChild(R.toHTML(preview, 0, R.compose(look), false));
+      const meta = el("div", {}, [el("b", { text: p.name })]);
+      if (k === rec) { meta.appendChild(el("span", { className: "rec", text: " Recommended" })); if (intake.plan.paletteWhy) meta.appendChild(el("small", { text: intake.plan.paletteWhy })); }
+      b.append(pv, meta);
+      b.onclick = () => { grid.querySelectorAll("button").forEach(x => { x.disabled = true; x.dataset.used = 1; }); b.setAttribute("aria-pressed", "true"); applyLook(look); say("user", p.name + " colors"); build(); };
+      grid.appendChild(b);
+    });
+    say("agent", "Which colors? I'd suggest " + R.PALETTES[rec].name + ". You can change fonts and colors after, in the Design panel.", grid);
+    grid.querySelectorAll(".pv").forEach(pv => { ro.observe(pv); setU(pv); });
+  }
+
+  // Step 4: the agent plans slide types and designs and builds the deck
+  function build() {
+    setStep("build");
+    state.brief = C.composeBrief(intake.purpose, intake.points);
+    state.sources = C.composeSources(intake.points, intake.plan.requests, intake.answers, intake.notes);
+    generate(null);
+  }
+
+  async function handle(res) {
+    if (res.action === "ask") {
+      state.pendingQs = res.questions || [];
+      const wrap = el("ol");
+      state.pendingQs.forEach((q, i) => wrap.appendChild(el("li", { className: "qa", text: q }, [el("input", { type: "text", id: "qa" + Date.now() + i, "aria-label": q })])));
+      const btn = el("button", { className: "primary", type: "button", text: "Answer and build deck", style: "margin-top:10px" });
+      const m = say("agent", "One more thing before I build it:", wrap); m.appendChild(btn);
+      btn.onclick = () => {
+        const answers = state.pendingQs.map((q, i) => ({ q, a: wrap.querySelectorAll("input")[i].value.trim() || "(no answer; use your best judgment)" }));
+        btn.disabled = true; btn.dataset.used = 1; generate(answers);
+      };
+    } else if (res.action === "refuse") {
+      say("agent refuse", "I won't make this deck. " + (res.reason || ""));
+    } else if (res.action === "deck") {
+      state.deck = res.deck; state.example = false; state.cur = 0; renderAll();
+      const hard = state.issues.filter(i => i.sev === "hard").length, fixed = res.firstIssues.filter(i => i.sev === "hard").length;
+      const kinds = Array.from(new Set(state.deck.slides.map(x => R.CATALOG[x.type].name.toLowerCase())));
+      say("agent", "Done: " + state.deck.slides.length + " slides (" + kinds.join(", ") + "). " +
+        (fixed ? "The checker caught " + fixed + " problem" + (fixed > 1 ? "s" : "") + " in the first draft" + (hard ? "; " + hard + " still need your eye (red, below)." : " and they were fixed.") : "The first draft passed the checker.") +
+        " Click any text to edit it, use the Design panel to try other designs, or ask for a change below.");
+      $("chatform").hidden = false;
+    } else {
+      say("agent err", "Something went wrong: " + (res.reason || "unreadable reply") + ". Try again.");
+    }
+  }
+  async function generate(answers) {
+    if (!sample || state.busy) return;
+    busy(true, "Planning the slides");
+    try {
+      const res = await C.run(ask, { brief: state.brief, sources: state.sources, answers, onStage: t => busy(true, t === "Writing the deck" ? "Planning and writing the slides" : t) });
+      busy(false); await handle(res);
+    } catch (e) { busy(false); say("agent err", errText(e)); }
+  }
+  $("chatform").addEventListener("submit", async e => {
+    e.preventDefault();
+    const ins = $("chat").value.trim(); if (!ins || !sample || state.busy) return;
+    $("chat").value = ""; say("user", ins); busy(true, "Revising");
+    try {
+      const clean = JSON.parse(JSON.stringify(state.deck)); clean.slides.forEach(x => delete x._from);
+      const res = await C.run(ask, { brief: state.brief, sources: state.sources, deck: clean, instruction: ins, onStage: t => busy(true, t) });
+      busy(false); await handle(res);
+    } catch (e) { busy(false); say("agent err", errText(e)); }
+  });
+  $("restart").onclick = () => { if (state.busy) return; $("log").innerHTML = ""; $("chatform").hidden = true; stepPurpose(); };
+
+  // ---------- export ----------
+  function fname(ext) { return ((state.deck.title || "deck").replace(/[^\w\- ]+/g, "").trim().replace(/\s+/g, "-").toLowerCase() || "deck") + "." + ext; }
+  async function fontsReady() {
+    const t = theme(), fams = [t.head, t.body, t.mono];
+    await Promise.all(fams.flatMap(f => ["400", "600", "700", "italic 600"].map(w => document.fonts.load(w + " 40px \"" + f + "\"").catch(() => null))));
+  }
+  async function save(ext, blob) {
+    if (!downloads) { $("exportStatus").textContent = "Downloads aren't available in this view. Open the page on claude.ai."; return; }
+    try { await downloads.save({ filename: fname(ext), data: blob }); $("exportStatus").textContent = "Saved " + fname(ext) + "."; }
+    catch (e) { $("exportStatus").textContent = e.code === "declined" ? "Download cancelled." : "Download failed (" + (e.code || e) + ")."; }
+  }
+  $("pptx").onclick = async () => {
+    $("exportStatus").textContent = "Building .pptx...";
+    try { await fontsReady(); const p = R.toPptx(state.deck, theme(), state.exact); const blob = await p.write({ outputType: "blob" }); await save("pptx", blob); }
+    catch (e) { $("exportStatus").textContent = "Could not build the .pptx: " + (e.message || e); }
+  };
+  $("pdf").onclick = async () => {
+    $("exportStatus").textContent = "Building PDF...";
+    try {
+      await fontsReady();
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF({ orientation: "landscape", unit: "in", format: [R.W, R.H] });
+      state.deck.slides.forEach((_, i) => {
+        if (i) doc.addPage([R.W, R.H], "landscape");
+        doc.addImage(R.toCanvas(state.deck, i, theme(), 2400).toDataURL("image/jpeg", 0.92), "JPEG", 0, 0, R.W, R.H);
+      });
+      await save("pdf", doc.output("blob"));
+    } catch (e) { $("exportStatus").textContent = "Could not build the PDF: " + (e.message || e); }
+  };
+
+  // ---------- boot ----------
+  renderAll();
+  document.fonts && document.fonts.ready.then(() => renderAll());
+  stepPurpose();
+  (async () => {
+    if (!window.claude || !window.claude.use) { $("nosample").hidden = false; return; }
+    const [s, d] = await Promise.all([claude.use("sample").catch(() => null), claude.use("downloads").catch(() => null)]);
+    sample = s; downloads = d;
+    $("nosample").hidden = !!sample; busy(false);
+    document.querySelectorAll(".msg button.primary:not([data-used])").forEach(b => b.disabled = !sample);
+    if (!downloads) { $("pptx").disabled = true; $("pdf").disabled = true; $("exportStatus").textContent = "Downloads aren't available in this view."; }
+  })();
+})();
+</script>
