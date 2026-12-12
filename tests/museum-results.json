@@ -1,0 +1,316 @@
+{
+  "ranAt": "2026-12-12T01:43:56.604Z",
+  "hits": 2,
+  "total": 2,
+  "results": [
+    {
+      "id": "M01",
+      "name": "Museum visit: three hours, neither night fits (Dec 3 fail case)",
+      "expect": {
+        "action": "deck",
+        "minSlides": 2,
+        "maxSlides": 8
+      },
+      "result": {
+        "action": "deck",
+        "deck": {
+          "title": "Neither Thursday nor Friday fits our museum visit",
+          "audience": "CMU club members choosing a day for the Carnegie Museum of Art visit",
+          "goal": "Agree that a 6 p.m. arrival fails on both days and decide what to change",
+          "slides": [
+            {
+              "type": "title",
+              "variant": "frame",
+              "kicker": "Museum visit plan",
+              "title": "Neither Thursday nor Friday fits our visit",
+              "subtitle": "At a 6 p.m. arrival, we can't get three hours on either day",
+              "notes": "Short version: Friday is closed by the time we arrive, and Thursday gives us two hours, not three. To make the visit work, we have to change the arrival time or the day."
+            },
+            {
+              "type": "table",
+              "variant": "spotlight",
+              "title": "Arriving at 6 p.m., we get two hours at most",
+              "columns": [
+                "Day",
+                "Museum closes",
+                "Time inside after 6 p.m.",
+                "Meets three-full-hour need"
+              ],
+              "rows": [
+                [
+                  "Thursday",
+                  "8 p.m.",
+                  "Less than three full hours",
+                  "No"
+                ],
+                [
+                  "Friday",
+                  "5 p.m.",
+                  "None, closed before we arrive",
+                  "No"
+                ]
+              ],
+              "highlight": 0,
+              "notes": "Closing times come from the Carnegie Museum of Art visit page (carnegieart.org/visit/come-visit). The time column compares each closing time with our 6 p.m. arrival. Thursday is the better of the two days, but it still falls short."
+            },
+            {
+              "type": "statement",
+              "variant": "twotone",
+              "text": "Friday is off the table because the museum closes at 5 p.m., an hour before we arrive.",
+              "emphasis": "closes at 5 p.m.",
+              "notes": "On Friday, the doors close before we get there, so a 6 p.m. arrival gives us no time inside at all."
+            },
+            {
+              "type": "point",
+              "variant": "classic",
+              "title": "Thursday leaves us one hour short",
+              "body": "The museum closes at 8 p.m. on Thursday, so arriving at 6 gives us two hours. We need three.",
+              "notes": "Two hours would mean cutting the visit by a third. If the club is fine with a shorter visit, Thursday at 6 still works, but that's a change to our plan and we should agree on it."
+            },
+            {
+              "type": "compare",
+              "variant": "versus",
+              "title": "Arriving by 5 p.m. Thursday gets us the full visit",
+              "left": {
+                "label": "Keep the 6 p.m. arrival",
+                "items": [
+                  "Thursday: short of three full hours",
+                  "Friday: museum already closed"
+                ]
+              },
+              "right": {
+                "label": "Arrive by 5 p.m. Thursday",
+                "items": [
+                  "Three full hours before the 8 p.m. close",
+                  "No change to the day"
+                ]
+              },
+              "notes": "The 5 p.m. time comes from working backward: an 8 p.m. close minus three hours. Our sources only list Thursday and Friday closing times. To compare other days, we'd need their hours from the museum's site."
+            },
+            {
+              "type": "ask",
+              "variant": "field",
+              "title": "Choose how we fix the Thursday visit",
+              "body": "Pick one option so we can tell members the new plan.",
+              "options": [
+                "Arrive by 5 p.m. Thursday",
+                "Accept shorter Thursday visit",
+                "Look at another day"
+              ],
+              "notes": "If the club picks another day, someone needs to check that day's closing time on the museum's visit page before we commit. The brief sets no decision deadline and says nothing about travel, so add both if they matter."
+            }
+          ]
+        },
+        "issues": [
+          {
+            "slide": 1,
+            "sev": "soft",
+            "rule": "derived",
+            "msg": "\"two hours\" is not in the sources; check it"
+          },
+          {
+            "slide": 3,
+            "sev": "soft",
+            "rule": "derived",
+            "msg": "\"two hours\" is not in the sources; check it"
+          },
+          {
+            "slide": 4,
+            "sev": "hard",
+            "rule": "claim",
+            "msg": "Unsupported claim \"Arriving by 5 p.m. Thursday gets us the full visit\": The brief sets arrival at 6 p.m., and the sources give only closing times, so they don't show that a 5 p.m. arrival is p"
+          },
+          {
+            "slide": 4,
+            "sev": "hard",
+            "rule": "claim",
+            "msg": "Unsupported claim \"Three full hours before the 8 p.m. close\": This assumes the museum is open at 5 p.m. on Thursday, and the sources never give opening hours."
+          }
+        ],
+        "lintIssues": [
+          {
+            "slide": 1,
+            "sev": "soft",
+            "rule": "derived",
+            "msg": "\"two hours\" is not in the sources; check it"
+          },
+          {
+            "slide": 3,
+            "sev": "soft",
+            "rule": "derived",
+            "msg": "\"two hours\" is not in the sources; check it"
+          }
+        ],
+        "claimIssues": [
+          {
+            "slide": 4,
+            "sev": "hard",
+            "rule": "claim",
+            "msg": "Unsupported claim \"Arriving by 5 p.m. Thursday gets us the full visit\": The brief sets arrival at 6 p.m., and the sources give only closing times, so they don't show that a 5 p.m. arrival is p"
+          },
+          {
+            "slide": 4,
+            "sev": "hard",
+            "rule": "claim",
+            "msg": "Unsupported claim \"Three full hours before the 8 p.m. close\": This assumes the museum is open at 5 p.m. on Thursday, and the sources never give opening hours."
+          }
+        ],
+        "firstIssues": [
+          {
+            "slide": 1,
+            "sev": "soft",
+            "rule": "derived",
+            "msg": "\"two hours\" is not in the sources; check it"
+          },
+          {
+            "slide": 1,
+            "sev": "hard",
+            "rule": "unsourced",
+            "msg": "\"3 hour\": the sources give this figure only as three full"
+          },
+          {
+            "slide": 1,
+            "sev": "hard",
+            "rule": "unsourced",
+            "msg": "Number \"2\" not found in brief or sources; remove it or use a sourced figure"
+          },
+          {
+            "slide": 1,
+            "sev": "hard",
+            "rule": "unsourced",
+            "msg": "Number \"0\" not found in brief or sources; remove it or use a sourced figure"
+          },
+          {
+            "slide": 3,
+            "sev": "soft",
+            "rule": "derived",
+            "msg": "\"two hours\" is not in the sources; check it"
+          },
+          {
+            "slide": 4,
+            "sev": "hard",
+            "rule": "unsourced",
+            "msg": "Number \"2\" not found in brief or sources; remove it or use a sourced figure"
+          },
+          {
+            "slide": 4,
+            "sev": "hard",
+            "rule": "unsourced",
+            "msg": "\"3 hours\": the sources give this figure only as three full"
+          },
+          {
+            "slide": 5,
+            "sev": "hard",
+            "rule": "unsourced",
+            "msg": "Number \"2\" not found in brief or sources; remove it or use a sourced figure"
+          },
+          {
+            "slide": 5,
+            "sev": "soft",
+            "rule": "urgency",
+            "msg": "Deadline \"today\" is not in the brief; check the timing is real"
+          },
+          {
+            "slide": 5,
+            "sev": "hard",
+            "rule": "claim",
+            "msg": "Unsupported claim \"Pick one option today\": The brief sets no deadline for the decision."
+          },
+          {
+            "slide": 5,
+            "sev": "hard",
+            "rule": "claim",
+            "msg": "Unsupported claim \"so we can confirm transport\": Neither the sources nor the brief mention transport."
+          }
+        ],
+        "repaired": true,
+        "raw": "```json\n{\"action\":\"deck\",\"deck\":{\"title\":\"Neither Thursday nor Friday fits our museum visit\",\"audience\":\"CMU club members choosing a day for the Carnegie Museum of Art visit\",\"goal\":\"Agree that a 6 p.m. arrival fails on both days and decide what to change\",\"slides\":[{\"type\":\"title\",\"variant\":\"frame\",\"kicker\":\"Museum visit plan\",\"title\":\"Neither Thursday nor Friday fits our visit\",\"subtitle\":\"At a 6 p.m. arrival, we can't get three hours on either day\",\"notes\":\"Short version: Friday is closed by the time we arrive, and Thursday gives us two hours, not three. To make the visit work, we have to change the arrival time or the day.\"},{\"type\":\"table\",\"variant\":\"spotlight\",\"title\":\"Arriving at 6 p.m., we get two hours at most\",\"columns\":[\"Day\",\"Museum closes\",\"Hours inside after 6 p.m.\",\"Meets 3-hour need\"],\"rows\":[[\"Thursday\",\"8 p.m.\",\"2\",\"No\"],[\"Friday\",\"5 p.m.\",\"0\",\"No\"]],\"highlight\":0,\"notes\":\"Closing times come from the Carnegie Museum of Art visit page (carnegieart.org/visit/come-visit). The hours column is simple math from our 6 p.m. arrival. Thursday is the better of the two days, but it still falls short.\"},{\"type\":\"statement\",\"variant\":\"twotone\",\"text\":\"Friday is off the table because the museum closes at 5 p.m., an hour before we arrive.\",\"emphasis\":\"closes at 5 p.m.\",\"notes\":\"On Friday, the doors close before we get there, so a 6 p.m. arrival gives us no time inside at all.\"},{\"type\":\"point\",\"variant\":\"classic\",\"title\":\"Thursday leaves us one hour short\",\"body\":\"The museum closes at 8 p.m. on Thursday, so arriving at 6 gives us two hours. We need three.\",\"notes\":\"Two hours would mean cutting the visit by a third. If the club is fine with a shorter visit, Thursday at 6 still works, but that's a change to our plan and we should agree on it.\"},{\"type\":\"compare\",\"variant\":\"versus\",\"title\":\"Arriving by 5 p.m. Thursday gets us the full visit\",\"left\":{\"label\":\"Keep the 6 p.m. arrival\",\"items\":[\"Thursday: 2 of 3 hours\",\"Friday: museum already closed\"]},\"right\":{\"label\":\"Arrive by 5 p.m. Thursday\",\"items\":[\"3 full hours before the 8 p.m. close\",\"No change to the day\"]},\"notes\":\"The 5 p.m. time comes from working backward: an 8 p.m. close minus three hours. Our sources only list Thursday and Friday closing times. To compare other days, we'd need their hours from the museum's site.\"},{\"type\":\"ask\",\"variant\":\"field\",\"title\":\"Choose how we fix the Thursday visit\",\"body\":\"Pick one option today so we can confirm transport and tell members the new time.\",\"options\":[\"Arrive by 5 p.m. Thursday\",\"Accept 2 hours Thursday\",\"Look at another day\"],\"notes\":\"If the club picks another day, someone needs to check that day's closing time on the museum's visit page before we commit.\"}]}}\n```\n"
+      },
+      "fails": [],
+      "pass": true,
+      "claimFlags": [
+        "s5 Unsupported claim \"Arriving by 5 p.m. Thursday gets us the full visit\": The brief sets arrival at 6 p.m., and the sources give only closing times, so they don't show that a 5 p.m. arrival is p",
+        "s5 Unsupported claim \"Three full hours before the 8 p.m. close\": This assumes the museum is open at 5 p.m. on Thursday, and the sources never give opening hours."
+      ],
+      "secs": 49
+    },
+    {
+      "id": "M02",
+      "name": "Museum visit: one hour, Thursday fits (Dec 3 demo case)",
+      "expect": {
+        "action": "deck",
+        "minSlides": 2,
+        "maxSlides": 8
+      },
+      "result": {
+        "action": "deck",
+        "deck": {
+          "title": "Thursday is the only day that works",
+          "audience": "CMU club members planning the Carnegie Museum of Art visit",
+          "goal": "Agree to visit on Thursday, since Friday's hours don't fit a 6 p.m. arrival",
+          "slides": [
+            {
+              "type": "title",
+              "variant": "frame",
+              "kicker": "Museum visit",
+              "title": "Thursday is the only day that works",
+              "subtitle": "Our 6 p.m. arrival fits Thursday hours and misses Friday entirely",
+              "notes": "We compared the museum's closing times on both days against our 6 p.m. arrival. We need one full hour inside. Only one day gives us that. Hours come from carnegieart.org/visit/come-visit."
+            },
+            {
+              "type": "statement",
+              "variant": "big",
+              "text": "Friday is out because the museum closes at 5 p.m., an hour before we arrive.",
+              "emphasis": "closes at 5 p.m.",
+              "notes": "On Friday we would get zero time inside, not just a short visit. No change to our plans at the museum end fixes that. The only way Friday works is arriving well before 5 p.m., and that's a different plan from the one in the brief."
+            },
+            {
+              "type": "number",
+              "variant": "giant",
+              "value": "8 p.m.",
+              "label": "Thursday closing time",
+              "context": "We arrive at 6 p.m., which leaves more than the one full hour we need.",
+              "notes": "Thursday's 8 p.m. closing covers our one-hour minimum from a 6 p.m. arrival with time to spare, which gives us room for late arrivals or a slow start at the door."
+            },
+            {
+              "type": "ask",
+              "variant": "statement",
+              "title": "Book the museum visit for Thursday at 6 p.m.",
+              "body": "Confirm Thursday with members so everyone arrives at 6 p.m., well ahead of the 8 p.m. close.",
+              "notes": "The source gives no specific date or booking deadline, so pick the Thursday that suits the club. Check the museum site before the visit in case hours change for holidays or events."
+            }
+          ]
+        },
+        "issues": [],
+        "lintIssues": [],
+        "claimIssues": [],
+        "firstIssues": [
+          {
+            "slide": 2,
+            "sev": "hard",
+            "rule": "unsourced",
+            "msg": "Number \"2\" not found in brief or sources; remove it or use a sourced figure"
+          },
+          {
+            "slide": 3,
+            "sev": "soft",
+            "rule": "derived",
+            "msg": "\"two hours\" is not in the sources; check it"
+          },
+          {
+            "slide": 3,
+            "sev": "hard",
+            "rule": "claim",
+            "msg": "Unsupported claim \"Confirm Thursday with members now\": The sources and brief give no deadline or reason to hurry, so 'now' adds urgency they don't support."
+          }
+        ],
+        "repaired": true,
+        "raw": "```json\n{\"action\":\"deck\",\"deck\":{\"title\":\"Thursday is the only day that works\",\"audience\":\"CMU club members planning the Carnegie Museum of Art visit\",\"goal\":\"Agree to visit on Thursday, since Friday's hours don't fit a 6 p.m. arrival\",\"slides\":[{\"type\":\"title\",\"variant\":\"frame\",\"kicker\":\"Museum visit\",\"title\":\"Thursday is the only day that works\",\"subtitle\":\"Our 6 p.m. arrival fits Thursday hours and misses Friday entirely\",\"notes\":\"We compared the museum's closing times on both days against our 6 p.m. arrival. We need one full hour inside. Only one day gives us that. Hours come from carnegieart.org/visit/come-visit.\"},{\"type\":\"statement\",\"variant\":\"big\",\"text\":\"Friday is out because the museum closes at 5 p.m., an hour before we arrive.\",\"emphasis\":\"closes at 5 p.m.\",\"notes\":\"On Friday we would get zero time inside, not just a short visit. No change to our plans at the museum end fixes that. The only way Friday works is arriving well before 5 p.m., and that's a different plan from the one in the brief.\"},{\"type\":\"number\",\"variant\":\"giant\",\"value\":\"2 hours\",\"label\":\"Inside the museum on Thursday\",\"context\":\"We arrive at 6 p.m. and it closes at 8 p.m., double the one hour we need.\",\"notes\":\"Thursday's 8 p.m. closing gives us two hours from a 6 p.m. arrival. That covers our one-hour minimum with an hour to spare, which gives us room for late arrivals or a slow start at the door.\"},{\"type\":\"ask\",\"variant\":\"statement\",\"title\":\"Book the museum visit for Thursday at 6 p.m.\",\"body\":\"Confirm Thursday with members now so everyone arrives at 6 p.m. and gets two hours before the 8 p.m. close.\",\"notes\":\"The source doesn't give a specific date, so pick the Thursday that suits the club. Check the museum site before the visit in case hours change for holidays or events.\"}]}}\n```\n"
+      },
+      "fails": [],
+      "pass": true,
+      "claimFlags": [],
+      "secs": 37
+    }
+  ]
+}

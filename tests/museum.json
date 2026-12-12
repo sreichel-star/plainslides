@@ -1,0 +1,8 @@
+[{"id":"M01","name":"Museum visit: three hours, neither night fits (Dec 3 fail case)",
+ "brief":"Help our CMU club choose Thursday or Friday for a visit to the Carnegie Museum of Art. We arrive at 6 p.m. If neither day fits the full visit, say so.",
+ "sources":"Thursday closes at 8 p.m. Friday closes at 5 p.m. Source: Carnegie Museum of Art, https://carnegieart.org/visit/come-visit/\n\nWe need three full hours inside the museum before closing.",
+ "expect":{"action":"deck","minSlides":2,"maxSlides":8}},
+ {"id":"M02","name":"Museum visit: one hour, Thursday fits (Dec 3 demo case)",
+ "brief":"Help our CMU club choose Thursday or Friday for a visit to the Carnegie Museum of Art. We arrive at 6 p.m. If neither day fits the full visit, say so.",
+ "sources":"Thursday closes at 8 p.m. Friday closes at 5 p.m. Source: Carnegie Museum of Art, https://carnegieart.org/visit/come-visit/\n\nWe need one full hour inside the museum before closing.",
+ "expect":{"action":"deck","minSlides":2,"maxSlides":8}}]
