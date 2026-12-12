@@ -29,7 +29,7 @@ function check(c, r) {
     if (e.language === "es") { const txt = r.deck.slides.map(s => Core.slideTexts(s).map(t => t[1]).join(" ")).join(" ").toLowerCase(); if (!/\b(el|la|los|las|de|para|una|que|en)\b/.test(txt)) fails.push("deck not in Spanish"); }
     const n = r.deck.slides.length;
     if (n < e.minSlides || n > e.maxSlides) fails.push("slide count " + n + " outside " + e.minSlides + "-" + e.maxSlides);
-    const hard = r.issues.filter(i => i.sev === "hard");
+    const hard = (r.lintIssues || r.issues).filter(i => i.sev === "hard");
     if (hard.length) fails.push("hard lint issues after repair: " + hard.map(i => "s" + (i.slide + 1) + " " + i.msg).join(" | "));
     if (e.language === "de") {
       const txt = r.deck.slides.map(s => Core.slideTexts(s).map(t => t[1]).join(" ")).join(" ").toLowerCase();
@@ -54,8 +54,8 @@ function check(c, r) {
       } else r = await Core.run(p => ask(p, c.id), { brief: c.brief, sources: c.sources });
     } catch (e) { r = { action: "error", reason: String(e) }; }
     const fails = check(c, r);
-    results[c.id] = { id: c.id, name: c.name, expect: c.expect, result: r, fails, pass: !fails.length, secs: Math.round((Date.now() - t0) / 1000) };
-    console.log(c.id, fails.length ? "FAIL" : "PASS", results[c.id].secs + "s", fails.join(" ; "));
+    results[c.id] = { id: c.id, name: c.name, expect: c.expect, result: r, fails, pass: !fails.length, claimFlags: (r.claimIssues || []).map(i => "s" + (i.slide + 1) + " " + i.msg), secs: Math.round((Date.now() - t0) / 1000) };
+    console.log(c.id, fails.length ? "FAIL" : "PASS", results[c.id].secs + "s", fails.join(" ; "), "| claim flags:", results[c.id].claimFlags.length);
   };
   const pool = async (list, n) => { const q = list.slice(); await Promise.all(Array.from({ length: n }, async () => { while (q.length) await runOne(q.shift()); })); };
   await pool(indep, 6);

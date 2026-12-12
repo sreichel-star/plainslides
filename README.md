@@ -1,11 +1,11 @@
 # PlainSlides
 
-A chatbot that builds short, focused slide decks that don't look AI-made. It asks what the deck is for, asks for the evidence behind each point, asks for colors, then builds the deck. It never invents facts.
+A chatbot that builds short, focused slide decks that don't look AI-made. It asks what the deck is for, asks for the evidence behind each point, asks for colors, then builds the deck. It is told to use only the facts you give, and two checks look for invented ones (a code check for numbers, names and quotes, and a second Claude call that reads each claim against your evidence). Neither check is complete: read every claim before you present.
 
 ## Try it (no install, no key)
 
 **Live agent:** https://claude.ai/artifact/TQzZRAKeaKxGV4jdgdWUfW
-Open it on claude.ai while signed in. It runs on your own Claude account, so there are no test credentials. Allow Claude access when the page asks.
+Open it on claude.ai while signed in. It runs on your own Claude account, so there are no test credentials. Allow Claude access when the page asks. If the page says it can't reach Claude, reload it on claude.ai while signed in.
 
 **Code and test logs:** https://github.com/sreichel-star/plainslides (this repository)
 
@@ -29,6 +29,7 @@ Needs Node 18+ and the [Claude Code](https://claude.com/claude-code) CLI signed 
 ```
 node tests/run.js cases.json,heldout.json my-results.json my-run     # 20 deck cases
 node tests/run-intake.js my-intake my-intake-results.json            # guided-intake cases
+node tests/retest-dec11.js                                           # peer-review probes, no model calls
 ```
 
 Results go to `tests/<name>.json`, every model call to `tests/logs/<name>.jsonl`. Model output varies between runs, so expect small differences from our numbers.

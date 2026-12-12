@@ -206,7 +206,7 @@ button:disabled { opacity: .5; cursor: not-allowed }
   function renderAll() {
     const d = state.deck;
     state.cur = Math.min(state.cur, d.slides.length - 1);
-    state.issues = C.lint(d, state.sources, state.brief);
+    state.issues = C.lint(d, state.sources, state.brief).concat(state.claims || []);
     $("decktitle").textContent = d.title || "Untitled deck";
     $("tag").hidden = !state.example;
     renderSlide(); renderStrip(); renderIssues(); renderStyle();
@@ -252,7 +252,8 @@ button:disabled { opacity: .5; cursor: not-allowed }
     setPath(s, path, v);
     delete s._from;
     renderStyle();
-    state.issues = C.lint(state.deck, state.sources, state.brief);
+    state.claims = (state.claims || []).filter(x => x.slide !== state.cur || x.rule === "dropped");
+    state.issues = C.lint(state.deck, state.sources, state.brief).concat(state.claims);
     renderStrip(); renderIssues();
   }
   $("notes").addEventListener("blur", () => { state.deck.slides[state.cur].notes = $("notes").textContent.trim(); });
@@ -365,12 +366,27 @@ button:disabled { opacity: .5; cursor: not-allowed }
     intake.step = step; const order = ["purpose", "evidence", "colors", "build"];
     $("stepper").querySelectorAll("li").forEach(li => { const i = order.indexOf(li.dataset.step), j = order.indexOf(step); li.className = i < j ? "done" : i === j ? "now" : ""; li.toggleAttribute("aria-current", i === j); });
   }
-  function busy(on, txt) { state.busy = on; $("send").disabled = on || !sample; document.querySelectorAll(".msg button.primary:not([data-used])").forEach(b => b.disabled = on || !sample); $("status").textContent = on ? (txt || "Working") + "..." : ""; }
+  function busy(on, txt) { state.busy = on; $("send").disabled = on; document.querySelectorAll(".msg button.primary:not([data-used])").forEach(b => b.disabled = on); $("status").textContent = on ? (txt || "Working") + "..." : ""; }
   function lock(form) { form.querySelectorAll("input,textarea,button").forEach(x => { x.disabled = true; x.dataset.used = "1"; }); }
 
-  const ERR = { not_granted: "Claude access was declined for this page. Reload to be asked again.", rate_limited: "Too many requests right now. Wait a minute and try again.", prompt_too_large: "That is too much text. Paste the parts that matter." };
+  const ERR = { not_granted: "Claude access was declined for this page. Reload the page and choose Allow when asked.", rate_limited: "Too many requests right now. Wait a minute and try again.", prompt_too_large: "That is too much text. Paste the parts that matter." };
   const errText = e => ERR[e && e.code] || ("Request failed (" + ((e && (e.code || e.message)) || e) + "). Try again.");
   async function ask(prompt) { const r = await sample(prompt, { modelTier: "default", cache: false }); return r.text; }
+
+  // Strip list markers ("1. ", "- ", "2) ") but keep a point's own leading number ("2 agents", "40% of", "2026 budget").
+  function cleanPoint(x) { return x.replace(/^\s*(?:[-*\u2022]+|\d{1,2}[.)])\s+/, "").trim(); }
+  // Claude access: retried on demand, never left as a silently disabled button (peer findings L1, L2).
+  async function connect() {
+    if (!window.claude || !window.claude.use) return;
+    if (!sample) sample = await claude.use("sample").catch(() => null);
+    if (!downloads) downloads = await claude.use("downloads").catch(() => null);
+    $("nosample").hidden = !!sample;
+    if (downloads) { $("pptx").disabled = false; $("pdf").disabled = false; $("exportStatus").textContent = ""; }
+  }
+  function accessHelp() {
+    const b = el("button", { className: "primary", type: "button", text: "Reload and try again" }); b.onclick = () => location.reload();
+    say("agent err", "I can't reach Claude from this view. Open the page on claude.ai while signed in, then reload. If it still fails, open it in a new tab from the link in your browser bar. You can still edit and export the example deck.", b);
+  }
 
   // Step 1: purpose + key things to get done
   function stepPurpose() {
@@ -381,22 +397,26 @@ button:disabled { opacity: .5; cursor: not-allowed }
       el("div", {}, [el("label", { htmlFor: "points", text: "Key things it must get done" }),
         el("textarea", { id: "points", rows: 4, placeholder: "One per line, e.g.\nShow how many users we lose at setup\nShow why the import step is the cause\nShow the cost is small next to the upside" }),
         el("div", { className: "hint", text: "One per line. Each becomes at least one slide." })]),
-      el("button", { className: "primary", type: "submit", text: "Next: evidence", disabled: !sample })
+      el("button", { className: "primary", type: "submit", text: "Next: evidence" })
     ]);
     say("agent", "What is this deck for, and what does it need to get done? Say who will see it and what they should decide or do.", form);
-    form.addEventListener("submit", e => {
+    form.addEventListener("submit", async e => {
       e.preventDefault();
-      const purpose = form.querySelector("#purpose").value.trim(), points = form.querySelector("#points").value.split("\n").map(x => x.replace(/^\s*[-*\d.)]+\s*/, "").trim()).filter(Boolean).slice(0, 8);
+      const purpose = form.querySelector("#purpose").value.trim(), all = form.querySelector("#points").value.split("\n").map(cleanPoint).filter(Boolean), points = all.slice(0, 8);
       if (!purpose || !points.length) { $("status").textContent = "Fill in the purpose and at least one key thing."; return; }
+      if (all.length > 8 && !form.dataset.warned) { form.dataset.warned = 1; $("status").textContent = "You listed " + all.length + " key points; a short deck takes 8 at most. Merge or cut " + (all.length - 8) + ", or press Next again to keep only the first 8."; return; }
+      if (!sample) { await connect(); if (!sample) { accessHelp(); return; } }
       intake.purpose = purpose; intake.points = points; lock(form);
-      say("user", purpose + "\n\n" + points.map(x => "\u2022 " + x).join("\n"));
+      say("user", purpose + "\n\n" + points.map(x => "\u2022 " + x).join("\n") + (all.length > 8 ? "\n(" + (all.length - 8) + " more dropped)" : ""));
       stepEvidence();
     });
   }
 
   // Step 2: Claude asks for specific evidence per key point
   async function stepEvidence() {
-    setStep("evidence"); busy(true, "Working out what evidence you need");
+    setStep("evidence");
+    if (!sample) { await connect(); if (!sample) { accessHelp(); return; } }
+    busy(true, "Working out what evidence you need");
     let plan;
     try { plan = await C.planEvidence(ask, intake.purpose, intake.points); }
     catch (e) { busy(false); say("agent err", errText(e)); const b = el("button", { className: "primary", type: "button", text: "Try again" }); b.onclick = () => { b.dataset.used = 1; b.disabled = true; stepEvidence(); }; say("agent", "", b); return; }
@@ -469,7 +489,8 @@ button:disabled { opacity: .5; cursor: not-allowed }
     } else if (res.action === "refuse") {
       say("agent refuse", "I won't make this deck. " + (res.reason || ""));
     } else if (res.action === "deck") {
-      state.deck = res.deck; state.example = false; state.cur = 0; renderAll();
+      state.deck = res.deck; state.example = false; state.cur = 0;
+      state.claims = res.issues.filter(i => i.rule === "claim" || i.rule === "dropped"); renderAll();
       const hard = state.issues.filter(i => i.sev === "hard").length, fixed = res.firstIssues.filter(i => i.sev === "hard").length;
       const kinds = Array.from(new Set(state.deck.slides.map(x => R.CATALOG[x.type].name.toLowerCase())));
       say("agent", "Done: " + state.deck.slides.length + " slides (" + kinds.join(", ") + "). " +
@@ -481,7 +502,8 @@ button:disabled { opacity: .5; cursor: not-allowed }
     }
   }
   async function generate(answers) {
-    if (!sample || state.busy) return;
+    if (state.busy) return;
+    if (!sample) { await connect(); if (!sample) { accessHelp(); return; } }
     busy(true, "Planning the slides");
     try {
       const res = await C.run(ask, { brief: state.brief, sources: state.sources, answers, onStage: t => busy(true, t === "Writing the deck" ? "Planning and writing the slides" : t) });
@@ -490,7 +512,8 @@ button:disabled { opacity: .5; cursor: not-allowed }
   }
   $("chatform").addEventListener("submit", async e => {
     e.preventDefault();
-    const ins = $("chat").value.trim(); if (!ins || !sample || state.busy) return;
+    const ins = $("chat").value.trim(); if (!ins || state.busy) return;
+    if (!sample) { await connect(); if (!sample) { accessHelp(); return; } }
     $("chat").value = ""; say("user", ins); busy(true, "Revising");
     try {
       const clean = JSON.parse(JSON.stringify(state.deck)); clean.slides.forEach(x => delete x._from);
@@ -507,7 +530,8 @@ button:disabled { opacity: .5; cursor: not-allowed }
     await Promise.all(fams.flatMap(f => ["400", "600", "700", "italic 600"].map(w => document.fonts.load(w + " 40px \"" + f + "\"").catch(() => null))));
   }
   async function save(ext, blob) {
-    if (!downloads) { $("exportStatus").textContent = "Downloads aren't available in this view. Open the page on claude.ai."; return; }
+    if (!downloads) await connect();
+    if (!downloads) { $("exportStatus").textContent = "Downloads aren't available in this view. Open the page on claude.ai while signed in, then reload."; return; }
     try { await downloads.save({ filename: fname(ext), data: blob }); $("exportStatus").textContent = "Saved " + fname(ext) + "."; }
     catch (e) { $("exportStatus").textContent = e.code === "declined" ? "Download cancelled." : "Download failed (" + (e.code || e) + ")."; }
   }
@@ -539,7 +563,6 @@ button:disabled { opacity: .5; cursor: not-allowed }
     const [s, d] = await Promise.all([claude.use("sample").catch(() => null), claude.use("downloads").catch(() => null)]);
     sample = s; downloads = d;
     $("nosample").hidden = !!sample; busy(false);
-    document.querySelectorAll(".msg button.primary:not([data-used])").forEach(b => b.disabled = !sample);
     if (!downloads) { $("pptx").disabled = true; $("pdf").disabled = true; $("exportStatus").textContent = "Downloads aren't available in this view."; }
   })();
 })();

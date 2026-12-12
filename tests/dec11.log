@@ -1,0 +1,22 @@
+T04 PASS 6s  | claim flags: 0
+T03 PASS 7s  | claim flags: 0
+T07 PASS 5s  | claim flags: 0
+T02 PASS 45s  | claim flags: 0
+T01 PASS 57s  | claim flags: 0
+T10 PASS 47s  | claim flags: 0
+T05 PASS 60s  | claim flags: 0
+T08 PASS 56s  | claim flags: 1
+T06 PASS 71s  | claim flags: 0
+T11 PASS 26s  | claim flags: 0
+N03 PASS 12s  | claim flags: 0
+N06 PASS 4s  | claim flags: 0
+N01 PASS 48s  | claim flags: 2
+N02 PASS 46s  | claim flags: 0
+T12 PASS 59s  | claim flags: 0
+N04 PASS 48s  | claim flags: 0
+N05 PASS 48s  | claim flags: 0
+N07 PASS 55s  | claim flags: 1
+N08 PASS 63s  | claim flags: 1
+T09 PASS 37s  | claim flags: 2
+
+HIT RATE 20/20

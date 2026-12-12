@@ -1,0 +1,132 @@
+{
+  "ranAt": "2026-12-12T01:11:49.994Z",
+  "ok": 19,
+  "total": 19,
+  "results": [
+    {
+      "id": "C13",
+      "expect": "PASSED",
+      "got": "PASSED",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "C1",
+      "expect": "FLAGGED",
+      "got": "FLAGGED",
+      "ok": true,
+      "detail": "Number \"6\" not found in brief or sources; remove it or use a sourced figure"
+    },
+    {
+      "id": "C2",
+      "expect": "FLAGGED",
+      "got": "FLAGGED",
+      "ok": true,
+      "detail": "Number \"5\" not found in brief or sources; remove it or use a sourced figure"
+    },
+    {
+      "id": "C3",
+      "expect": "FLAGGED",
+      "got": "FLAGGED",
+      "ok": true,
+      "detail": "Number \"40%\" not found in brief or sources; remove it or use a sourced figure / Number \"9%\" not found in brief or sources; remove it or use a sourced figure"
+    },
+    {
+      "id": "C5",
+      "expect": "FLAGGED",
+      "got": "FLAGGED",
+      "ok": true,
+      "detail": "\"forty renewals\": the sources give this figure only as 40 minutes / \"doubled\" is not in the brief or sources and no sourced figures support it"
+    },
+    {
+      "id": "C6",
+      "expect": "FLAGGED",
+      "got": "FLAGGED",
+      "ok": true,
+      "detail": "Number \"half a million\" not found in brief or sources; remove it or use a sourced figure"
+    },
+    {
+      "id": "C7",
+      "expect": "FLAGGED",
+      "got": "FLAGGED",
+      "ok": true,
+      "detail": "Name \"Globex\" not found in brief or sources"
+    },
+    {
+      "id": "C8",
+      "expect": "FLAGGED",
+      "got": "FLAGGED",
+      "ok": true,
+      "detail": "Quote \"We will not renew if this continues,\" not found word for word in the sources"
+    },
+    {
+      "id": "C4",
+      "expect": "FLAGGED",
+      "got": "FLAGGED",
+      "ok": true,
+      "detail": "Number \"$61k\" not found in brief or sources; remove it or use a sourced figure"
+    },
+    {
+      "id": "C9",
+      "expect": "FLAGGED",
+      "got": "FLAGGED",
+      "ok": true,
+      "detail": "Quote \"Your night support is slow and we are leaving next month\" not found word for word in the sources"
+    },
+    {
+      "id": "T06-derived",
+      "expect": "SOFT",
+      "got": "SOFT",
+      "ok": true
+    },
+    {
+      "id": "C10 \"2 agents is enough to fix it\"",
+      "expect": "\"2 agents is enough to fix it\"",
+      "got": "\"2 agents is enough to fix it\"",
+      "ok": true
+    },
+    {
+      "id": "C10 \"40% of tickets arrive at night\"",
+      "expect": "\"40% of tickets arrive at night\"",
+      "got": "\"40% of tickets arrive at night\"",
+      "ok": true
+    },
+    {
+      "id": "C10 \"2026 budget is already approved\"",
+      "expect": "\"2026 budget is already approved\"",
+      "got": "\"2026 budget is already approved\"",
+      "ok": true
+    },
+    {
+      "id": "C10 \"1. Show the cost\"",
+      "expect": "\"Show the cost\"",
+      "got": "\"Show the cost\"",
+      "ok": true
+    },
+    {
+      "id": "C10 \"- Show the cost\"",
+      "expect": "\"Show the cost\"",
+      "got": "\"Show the cost\"",
+      "ok": true
+    },
+    {
+      "id": "C11",
+      "expect": "WARNS",
+      "got": "WARNS",
+      "ok": true
+    },
+    {
+      "id": "C12",
+      "expect": "REPORTED",
+      "got": "REPORTED",
+      "ok": true,
+      "detail": "Removed 1 slide of unsupported type: pie"
+    },
+    {
+      "id": "L1",
+      "expect": "RETRY",
+      "got": "RETRY",
+      "ok": true
+    }
+  ]
+}
